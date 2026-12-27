@@ -413,63 +413,6 @@ function renderOttBadge(ott) {
   return `<span class="ott-badge" style="--ott-color: ${escapeHtml(color)};"><span class="ott-dot" aria-hidden="true"></span>${escapeHtml(ott)}</span>`;
 }
 
-function renderPromoBanner({ placement = "home_inline" }) {
-  const p = SITE_CONFIG.appPromo;
-  const playUrl = safeUrl(p.playStoreUrl);
-  const appUrl = safeUrl(p.appStoreUrl);
-  return `
-    <aside class="promo-card" aria-label="Puzzle game promotion">
-      <div class="promo-card-copy">
-        <span class="promo-badge">${escapeHtml(p.badge)}</span>
-        <h2>${escapeHtml(p.headline)}</h2>
-        <p>${escapeHtml(p.description)}</p>
-        <div class="promo-actions">
-          ${playUrl ? `<a class="btn btn-primary" href="${escapeHtml(playUrl)}" target="_blank" rel="noopener noreferrer" data-promo-placement="${escapeHtml(placement)}" data-promo-dest="play_store">Google Play</a>` : ""}
-          ${appUrl ? `<a class="btn btn-secondary" href="${escapeHtml(appUrl)}" target="_blank" rel="noopener noreferrer" data-promo-placement="${escapeHtml(placement)}" data-promo-dest="app_store">App Store</a>` : ""}
-        </div>
-      </div>
-      <div class="promo-dots-art" aria-hidden="true">
-        <span class="art-dot dot-red"></span>
-        <span class="art-dot dot-blue"></span>
-        <span class="art-dot dot-amber"></span>
-        <span class="art-dot dot-green"></span>
-        <span class="art-line line-1"></span>
-        <span class="art-line line-2"></span>
-      </div>
-    </aside>
-  `;
-}
-
-function renderMiniPuzzleSection({ placement = "home_puzzle", compact = false }) {
-  const p = SITE_CONFIG.appPromo;
-  const playUrl = safeUrl(p.playStoreUrl);
-  const appUrl = safeUrl(p.appStoreUrl);
-  return `
-    <section class="puzzle-section ${compact ? "puzzle-compact" : ""}" aria-labelledby="puzzle-heading-${escapeHtml(placement)}">
-      <div class="puzzle-info">
-        <span class="promo-badge">${escapeHtml(p.badge)} · Mini Demo</span>
-        <h2 id="puzzle-heading-${escapeHtml(placement)}">Play a quick color-ball puzzle</h2>
-        <p>Drag from any colored ball to connect it with its matching pair — no crossing paths! Finish all pairs to clear the board.</p>
-        <div class="puzzle-controls">
-          <span class="puzzle-level-badge" data-puzzle-level-label>Level 1 of 3</span>
-          <button type="button" class="btn btn-ghost btn-sm" data-puzzle-reset>Reset</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-puzzle-next>Next Level</button>
-        </div>
-        <div class="puzzle-status" data-puzzle-status role="status" aria-live="polite">
-          Connect every matching pair to solve the grid.
-        </div>
-        <div class="promo-actions">
-          ${playUrl ? `<a class="btn btn-primary" href="${escapeHtml(playUrl)}" target="_blank" rel="noopener noreferrer" data-promo-placement="${escapeHtml(placement)}" data-promo-dest="play_store">${escapeHtml(p.ctaLabel)} on Android</a>` : ""}
-          ${appUrl ? `<a class="btn btn-secondary" href="${escapeHtml(appUrl)}" target="_blank" rel="noopener noreferrer" data-promo-placement="${escapeHtml(placement)}" data-promo-dest="app_store">iOS App</a>` : ""}
-        </div>
-      </div>
-      <div class="puzzle-board-wrap">
-        <div class="puzzle-board" data-puzzle-board data-puzzle-placement="${escapeHtml(placement)}" aria-label="Connect the matching colored balls puzzle grid"></div>
-      </div>
-    </section>
-  `;
-}
-
 function renderSiteHeader(prefix = "./") {
   const ottApp = SITE_CONFIG.ottAppPromo;
   const appBtn =
@@ -479,13 +422,11 @@ function renderSiteHeader(prefix = "./") {
   return `
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand" href="${prefix}index.html">
-          <span class="brand-mark" aria-hidden="true">★</span>
-          <span>${escapeHtml(SITE_CONFIG.siteName)}</span>
+        <a class="brand" href="${prefix}index.html" aria-label="${escapeHtml(SITE_CONFIG.siteName)} home">
+          <img class="brand-logo" src="${prefix}assets/logo.jpg" alt="${escapeHtml(SITE_CONFIG.siteName)}" width="120" height="40" />
         </a>
         <nav class="site-nav" aria-label="Main navigation">
           <a href="${prefix}index.html#movies">Explore</a>
-          <a href="${prefix}index.html#mini-puzzle">${escapeHtml(SITE_CONFIG.appPromo.name)}</a>
           ${appBtn}
         </nav>
       </div>
@@ -500,15 +441,7 @@ function renderSiteFooter(dataset) {
       <div class="container footer-inner">
         <div>
           <p class="footer-brand">${escapeHtml(SITE_CONFIG.siteName)}</p>
-          <p class="footer-note">
-            Last updated ${escapeHtml(updated)} (Region: ${escapeHtml(dataset.region || TMDB_REGION)}).
-            Uses the TMDB API (not endorsed or certified by TMDB), streaming availability via JustWatch, and IMDb/Rotten Tomatoes ratings via OMDb.
-          </p>
-        </div>
-        <div class="footer-links">
-          <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a>
-          <a href="https://www.justwatch.com/" target="_blank" rel="noopener noreferrer">JustWatch</a>
-          <a href="https://www.omdbapi.com/" target="_blank" rel="noopener noreferrer">OMDb</a>
+          <p class="footer-note">Last updated ${escapeHtml(updated)} · Region: ${escapeHtml(dataset.region || TMDB_REGION)}</p>
         </div>
       </div>
     </footer>
@@ -540,6 +473,8 @@ function renderLayout({ title, description, canonicalUrl, ogImage, jsonLd, prefi
   <meta name="twitter:title" content="${escapeHtml(title)}" />
   <meta name="twitter:description" content="${escapeHtml(description)}" />
   <meta name="theme-color" content="#0d0f14" />
+  <link rel="icon" type="image/jpeg" href="${prefix}assets/logo.jpg" />
+  <link rel="apple-touch-icon" href="${prefix}assets/logo.jpg" />
   <link rel="stylesheet" href="${prefix}assets/style.css" />
   ${ldBlock}
 </head>
@@ -550,7 +485,6 @@ function renderLayout({ title, description, canonicalUrl, ogImage, jsonLd, prefi
   </main>
   ${renderSiteFooter(dataset)}
   <script type="module" src="${prefix}assets/analytics.js"></script>
-  <script type="module" src="${prefix}assets/puzzle.js"></script>
   ${extraScripts}
 </body>
 </html>
@@ -635,8 +569,8 @@ function renderIndexPage(dataset) {
   const bodyContent = `
     ${sampleBanner}
     <section class="hero">
-      <p class="hero-kicker">Updated daily · Region ${escapeHtml(dataset.region || TMDB_REGION)}</p>
-      <h1>OTT &amp; Movie IMDb Ratings</h1>
+      <p class="hero-kicker">Updated manually · Region ${escapeHtml(dataset.region || TMDB_REGION)}</p>
+      <h1>${escapeHtml(SITE_CONFIG.siteTitle || `${SITE_CONFIG.siteName}: Movies and Web Series Ratings`)}</h1>
       <p class="hero-subtitle">${escapeHtml(SITE_CONFIG.siteTagline)}</p>
 
       <div class="toolbar" id="movies">
@@ -696,12 +630,6 @@ function renderIndexPage(dataset) {
       ${movieCards}
     </section>
     <p class="empty-state" id="empty-state" hidden>No movies or series match your current filters.</p>
-
-    <div id="mini-puzzle">
-      ${renderMiniPuzzleSection({ placement: "home_puzzle" })}
-    </div>
-
-    ${renderPromoBanner({ placement: "home_inline" })}
   `;
 
   const jsonLd = {
@@ -718,10 +646,10 @@ function renderIndexPage(dataset) {
   };
 
   return renderLayout({
-    title: `${SITE_CONFIG.siteName} — Latest OTT & Movie IMDb Ratings`,
+    title: SITE_CONFIG.siteTitle || `${SITE_CONFIG.siteName}: Movies and Web Series Ratings`,
     description: SITE_CONFIG.siteTagline,
     canonicalUrl: SITE_URL ? `${SITE_URL}/` : "",
-    ogImage: safeUrl(dataset.movies.find((m) => m.backdropUrl)?.backdropUrl || ""),
+    ogImage: safeUrl(dataset.movies.find((m) => m.backdropUrl)?.backdropUrl || "") || (SITE_URL ? `${SITE_URL}/assets/logo.jpg` : ""),
     jsonLd,
     prefix: "./",
     bodyContent,
@@ -901,8 +829,6 @@ function renderMoviePage(movie, dataset) {
         </div>
       </div>
     </article>
-
-    ${renderMiniPuzzleSection({ placement: "movie_page_puzzle", compact: true })}
 
     <section class="related-section" aria-labelledby="related-heading">
       <h2 id="related-heading">More to watch</h2>

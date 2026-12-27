@@ -58,7 +58,7 @@ document.addEventListener("click", (event) => {
     trackEvent("app_promo_click", {
       placement: promoEl.dataset.promoPlacement || "unknown",
       destination: promoEl.dataset.promoDest || "unknown",
-      app_name: SITE_CONFIG.appPromo?.name || "puzzle_app",
+      app_name: SITE_CONFIG.ottAppPromo?.name || "ottscore_app",
     });
     return;
   }

@@ -103,6 +103,13 @@ code {
   letter-spacing: -0.02em;
 }
 
+.brand-logo {
+  height: 44px;
+  width: auto;
+  display: block;
+  border-radius: 8px;
+}
+
 .brand-mark {
   width: 28px;
   height: 28px;
