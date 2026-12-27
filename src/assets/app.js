@@ -14,8 +14,50 @@ const mobileFilterToggle = document.getElementById("mobile-filter-toggle");
 const filterSelects = document.getElementById("filter-selects");
 
 if (grid) {
+  const STORAGE_KEY = "ottscore_filters_v1";
   const cards = Array.from(grid.querySelectorAll(".movie-card"));
   let searchTimer = null;
+  let lastScrollY = window.scrollY;
+
+  function saveFilters() {
+    try {
+      sessionStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          q: searchInput?.value || "",
+          ott: ottSelect?.value || "all",
+          rating: ratingSelect?.value || "0",
+          lang: langSelect?.value || "all",
+          type: typeSelect?.value || "all",
+          sort: sortSelect?.value || "rating",
+        })
+      );
+    } catch {
+      // Ignore storage errors in private mode
+    }
+  }
+
+  function restoreFilters() {
+    try {
+      const raw = sessionStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (searchInput && typeof saved.q === "string") searchInput.value = saved.q;
+      if (ottSelect && saved.ott) ottSelect.value = saved.ott;
+      if (ratingSelect && saved.rating) ratingSelect.value = saved.rating;
+      if (langSelect && saved.lang) langSelect.value = saved.lang;
+      if (typeSelect && saved.type) typeSelect.value = saved.type;
+      if (sortSelect && saved.sort) sortSelect.value = saved.sort;
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  function closeMobileFilters() {
+    if (!filterSelects?.classList.contains("open")) return;
+    filterSelects.classList.remove("open");
+    mobileFilterToggle?.setAttribute("aria-expanded", "false");
+  }
 
   function hasActiveFilters() {
     return Boolean(
@@ -102,6 +144,7 @@ if (grid) {
       resetBtn.hidden = !hasActiveFilters();
     }
     updateFilterToggleLabel();
+    saveFilters();
     if (emptyState) {
       emptyState.hidden = matching.length > 0;
     }
@@ -141,5 +184,23 @@ if (grid) {
     }, 600);
   });
 
+  window.addEventListener(
+    "scroll",
+    () => {
+      const currentY = window.scrollY;
+      if (currentY > lastScrollY + 18 && currentY > 80) {
+        closeMobileFilters();
+      }
+      lastScrollY = Math.max(0, currentY);
+    },
+    { passive: true }
+  );
+
+  window.addEventListener("pageshow", () => {
+    restoreFilters();
+    applyFiltersAndSort();
+  });
+
+  restoreFilters();
   applyFiltersAndSort();
 }
