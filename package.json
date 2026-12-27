@@ -1,0 +1,14 @@
+{
+  "name": "movie-ratings-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Static movie releases & IMDb ratings site for GitHub Pages with per-movie SEO pages, Firebase Analytics, and a color-ball connect puzzle promo.",
+  "scripts": {
+    "build": "node scripts/build-site.mjs",
+    "preview": "npx --yes serve dist -l 4173"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
