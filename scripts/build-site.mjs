@@ -599,10 +599,7 @@ function renderSiteFooter(dataset) {
   return `
     <footer class="site-footer">
       <div class="container footer-inner">
-        <div>
-          <p class="footer-brand">${escapeHtml(SITE_CONFIG.siteName)}</p>
-          <p class="footer-note">Last updated ${escapeHtml(updated)}</p>
-        </div>
+        <p class="footer-note"><strong>${escapeHtml(SITE_CONFIG.siteName)}</strong> · Last updated ${escapeHtml(updated)} · This website uses the <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a> API but is not endorsed or certified by TMDB.</p>
       </div>
     </footer>
   `;
@@ -758,14 +755,14 @@ function renderIndexPage(dataset) {
           type="button"
           id="mobile-filter-toggle"
           class="filter-toggle-btn"
-          aria-expanded="false"
+          aria-expanded="true"
           aria-controls="filter-selects"
         >
           Filters
         </button>
       </div>
 
-      <div class="select-group" id="filter-selects">
+      <div class="select-group open" id="filter-selects">
         <label class="sr-only" for="ott-filter">Filter by OTT platform</label>
         <select id="ott-filter" class="select-control">
           <option value="all">All OTTs</option>

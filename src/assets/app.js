@@ -18,6 +18,7 @@ if (grid) {
   const cards = Array.from(grid.querySelectorAll(".movie-card"));
   let searchTimer = null;
   let lastScrollY = window.scrollY;
+  let manuallyClosed = false;
 
   function saveFilters() {
     try {
@@ -51,6 +52,12 @@ if (grid) {
     } catch {
       // Ignore storage errors
     }
+  }
+
+  function openMobileFilters() {
+    if (filterSelects?.classList.contains("open")) return;
+    filterSelects?.classList.add("open");
+    mobileFilterToggle?.setAttribute("aria-expanded", "true");
   }
 
   function closeMobileFilters() {
@@ -87,6 +94,7 @@ if (grid) {
 
   mobileFilterToggle?.addEventListener("click", () => {
     const isOpen = filterSelects?.classList.toggle("open");
+    manuallyClosed = !isOpen;
     mobileFilterToggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
   });
 
@@ -190,6 +198,8 @@ if (grid) {
       const currentY = window.scrollY;
       if (currentY > lastScrollY + 18 && currentY > 80) {
         closeMobileFilters();
+      } else if (currentY <= 20 && !manuallyClosed) {
+        openMobileFilters();
       }
       lastScrollY = Math.max(0, currentY);
     },
