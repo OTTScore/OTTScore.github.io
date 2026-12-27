@@ -104,10 +104,23 @@ code {
 }
 
 .brand-logo {
+  width: 44px;
   height: 44px;
-  width: auto;
+  object-fit: cover;
   display: block;
-  border-radius: 8px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.brand-wordmark {
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #f8fafc;
+}
+
+.brand-ott {
+  color: #e5a93c;
 }
 
 .brand-mark {

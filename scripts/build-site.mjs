@@ -423,7 +423,8 @@ function renderSiteHeader(prefix = "./") {
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="${prefix}index.html" aria-label="${escapeHtml(SITE_CONFIG.siteName)} home">
-          <img class="brand-logo" src="${prefix}assets/logo.jpg" alt="${escapeHtml(SITE_CONFIG.siteName)}" width="120" height="40" />
+          <img class="brand-logo" src="${prefix}assets/logo.jpg" alt="" width="44" height="44" />
+          <span class="brand-wordmark"><span class="brand-ott">OTT</span>Score</span>
         </a>
         <nav class="site-nav" aria-label="Main navigation">
           <a href="${prefix}index.html#movies">Explore</a>
@@ -569,7 +570,6 @@ function renderIndexPage(dataset) {
   const bodyContent = `
     ${sampleBanner}
     <section class="hero">
-      <p class="hero-kicker">Updated manually · Region ${escapeHtml(dataset.region || TMDB_REGION)}</p>
       <h1>${escapeHtml(SITE_CONFIG.siteTitle || `${SITE_CONFIG.siteName}: Movies and Web Series Ratings`)}</h1>
       <p class="hero-subtitle">${escapeHtml(SITE_CONFIG.siteTagline)}</p>
 
