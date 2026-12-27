@@ -10,6 +10,8 @@ const sortSelect = document.getElementById("sort-select");
 const resultsCount = document.getElementById("results-count");
 const resetBtn = document.getElementById("reset-filters");
 const emptyState = document.getElementById("empty-state");
+const mobileFilterToggle = document.getElementById("mobile-filter-toggle");
+const filterSelects = document.getElementById("filter-selects");
 
 if (grid) {
   const cards = Array.from(grid.querySelectorAll(".movie-card"));
@@ -24,6 +26,27 @@ if (grid) {
         (typeSelect?.value || "all") !== "all"
     );
   }
+
+  function countActiveSelectFilters() {
+    let n = 0;
+    if ((ottSelect?.value || "all") !== "all") n++;
+    if (Number(ratingSelect?.value || 0) > 0) n++;
+    if ((langSelect?.value || "all") !== "all") n++;
+    if ((typeSelect?.value || "all") !== "all") n++;
+    return n;
+  }
+
+  function updateFilterToggleLabel() {
+    if (!mobileFilterToggle) return;
+    const count = countActiveSelectFilters();
+    mobileFilterToggle.textContent = count > 0 ? `Filters (${count})` : "Filters";
+    mobileFilterToggle.classList.toggle("has-active", count > 0);
+  }
+
+  mobileFilterToggle?.addEventListener("click", () => {
+    const isOpen = filterSelects?.classList.toggle("open");
+    mobileFilterToggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
+  });
 
   function applyFiltersAndSort() {
     const query = (searchInput?.value || "").trim().toLowerCase();
@@ -78,6 +101,7 @@ if (grid) {
     if (resetBtn) {
       resetBtn.hidden = !hasActiveFilters();
     }
+    updateFilterToggleLabel();
     if (emptyState) {
       emptyState.hidden = matching.length > 0;
     }

@@ -114,7 +114,15 @@ function formatRuntime(minutes, type = "Movie") {
 
 function parseVoteCount(votesStr) {
   if (!votesStr) return null;
-  const digits = String(votesStr).replace(/[^\d]/g, "");
+  const raw = String(votesStr).trim().toUpperCase().replaceAll(",", "").replaceAll("+", "");
+  const match = /^(\d+(?:\.\d+)?)\s*([KM])?$/.exec(raw);
+  if (match) {
+    const base = Number.parseFloat(match[1]);
+    const mult = match[2] === "M" ? 1_000_000 : match[2] === "K" ? 1_000 : 1;
+    const num = Math.round(base * mult);
+    return Number.isFinite(num) && num > 0 ? num : null;
+  }
+  const digits = raw.replace(/[^\d]/g, "");
   const num = Number.parseInt(digits, 10);
   return Number.isFinite(num) && num > 0 ? num : null;
 }
@@ -398,8 +406,9 @@ function renderPosterArt(movie, sizeClass = "") {
 function renderRatingPill(movie) {
   const displayScore = movie.imdbRating || movie.tmdbRating;
   const tier = getRatingTier(displayScore);
+  const votesBadge = movie.imdbVotes ? `<span class="rating-votes">· ${escapeHtml(movie.imdbVotes)}</span>` : "";
   if (movie.imdbRating) {
-    return `<span class="rating-pill rating-${tier}" title="IMDb rating"><span class="star" aria-hidden="true">★</span> ${escapeHtml(movie.imdbRating)}</span>`;
+    return `<span class="rating-pill rating-${tier}" title="IMDb rating"><span class="star" aria-hidden="true">★</span> ${escapeHtml(movie.imdbRating)}${votesBadge}</span>`;
   }
   if (movie.tmdbRating) {
     return `<span class="rating-pill rating-${tier}" title="TMDB rating"><span class="star" aria-hidden="true">★</span> ${escapeHtml(movie.tmdbRating)} <small>TMDB</small></span>`;
@@ -407,27 +416,22 @@ function renderRatingPill(movie) {
   return `<span class="rating-pill rating-unrated">NR</span>`;
 }
 
-function getOttIconSvg(ott) {
-  switch (ott) {
-    case "Netflix":
-      return `<svg class="ott-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#B20710" d="M5 2h4l5.5 20h-4z"/><path fill="#E50914" d="M5 2h4v20H5zm10 0h4v20h-4z"/><path fill="#E50914" d="M5 2l10 20h4L9 2z"/></svg>`;
-    case "JioHotstar":
-      return `<svg class="ott-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1F80E0" d="M12 2l2.6 6.7L22 9.5l-5.4 4.7 1.7 7.1L12 17.5l-6.3 3.8 1.7-7.1L2 9.5l7.4-.8z"/></svg>`;
-    case "Prime Video":
-      return `<svg class="ott-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00A8E1" d="M4 7.5C4 6.1 5.1 5 6.5 5h11C18.9 5 20 6.1 20 7.5v9c0 1.4-1.1 2.5-2.5 2.5h-11C5.1 19 4 17.9 4 16.5v-9z"/><path fill="#0d0f14" d="M10 9l6 3-6 3V9z"/></svg>`;
-    case "SonyLIV":
-      return `<svg class="ott-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#A855F7"/><path fill="#fff" d="M9.5 8.5l6.5 3.5-6.5 3.5v-7z"/></svg>`;
-    case "ZEE5":
-      return `<svg class="ott-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#EC4899"/><path fill="#fff" d="M8 8.5h8l-5.2 5H16v2H8l5.2-5H8v-2z"/></svg>`;
-    default:
-      return `<span class="ott-dot" aria-hidden="true"></span>`;
-  }
-}
+const OTT_LOGO_FILES = {
+  Netflix: "netflix.png",
+  "Prime Video": "prime-video.png",
+  SonyLIV: "sonyliv.png",
+  ZEE5: "zee5.png",
+  JioHotstar: "jiohotstar.png",
+};
 
-function renderOttBadge(ott) {
+function renderOttBadge(ott, prefix = "./") {
   if (!ott) return "";
+  const logoFile = OTT_LOGO_FILES[ott];
+  if (logoFile) {
+    return `<span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="${prefix}assets/ott/${escapeHtml(logoFile)}" alt="${escapeHtml(ott)}" loading="lazy" decoding="async" /></span>`;
+  }
   const color = getOttColor(ott);
-  return `<span class="ott-badge" style="--ott-color: ${escapeHtml(color)};">${getOttIconSvg(ott)}<span>${escapeHtml(ott)}</span></span>`;
+  return `<span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><span class="ott-badge" style="--ott-color: ${escapeHtml(color)};"><span class="ott-dot" aria-hidden="true"></span><span>${escapeHtml(ott)}</span></span></span>`;
 }
 
 function renderSiteHeader(prefix = "./") {
@@ -570,7 +574,7 @@ function renderIndexPage(dataset) {
                 <span>${escapeHtml(typeLabel)}</span>
               </p>
               <div class="card-bottom-row">
-                ${renderOttBadge(movie.ott)}
+                ${renderOttBadge(movie.ott, "./")}
                 ${movie.rottenTomatoes ? `<span class="rt-mini" title="Rotten Tomatoes">🍅 ${escapeHtml(movie.rottenTomatoes)}</span>` : ""}
               </div>
             </div>
@@ -593,16 +597,27 @@ function renderIndexPage(dataset) {
     </section>
 
     <div class="toolbar toolbar-sticky" id="movies">
-      <label class="sr-only" for="movie-search">Search movies or web series</label>
-      <input
-        id="movie-search"
-        class="search-input"
-        type="search"
-        placeholder="Search movies, series, OTT (Netflix, JioHotstar, Prime)…"
-        autocomplete="off"
-      />
+      <div class="toolbar-main-row">
+        <label class="sr-only" for="movie-search">Search movies or web series</label>
+        <input
+          id="movie-search"
+          class="search-input"
+          type="search"
+          placeholder="Search movies, series, OTT…"
+          autocomplete="off"
+        />
+        <button
+          type="button"
+          id="mobile-filter-toggle"
+          class="filter-toggle-btn"
+          aria-expanded="false"
+          aria-controls="filter-selects"
+        >
+          Filters
+        </button>
+      </div>
 
-      <div class="select-group">
+      <div class="select-group" id="filter-selects">
         <label class="sr-only" for="ott-filter">Filter by OTT platform</label>
         <select id="ott-filter" class="select-control">
           <option value="all">All OTTs</option>
@@ -729,7 +744,7 @@ function renderMoviePage(movie, dataset) {
             <div class="movie-card-body">
               <h3 class="movie-title">${escapeHtml(m.title)}</h3>
               <p class="movie-meta">${escapeHtml(y || "TBA")}${m.type ? ` · ${escapeHtml(m.type)}` : ""}</p>
-              <div class="card-bottom-row">${renderOttBadge(m.ott)}</div>
+              <div class="card-bottom-row">${renderOttBadge(m.ott, "../")}</div>
             </div>
           </a>
         </article>
@@ -810,7 +825,7 @@ function renderMoviePage(movie, dataset) {
         </div>
         <div class="detail-content">
           <div class="detail-badges">
-            ${renderOttBadge(movie.ott)}
+            ${renderOttBadge(movie.ott, "../")}
             <span class="status-badge status-${escapeHtml(movie.status)}">${escapeHtml(statusLabel)}</span>
             <span class="meta-chip">${escapeHtml(typeLabel)}</span>
             ${movie.rated ? `<span class="meta-chip">${escapeHtml(movie.rated)}</span>` : ""}
