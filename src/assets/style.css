@@ -553,6 +553,11 @@ code {
   height: 28px;
 }
 
+.detail-facts dd .ott-logo-img {
+  height: 26px;
+  margin-top: 0.25rem;
+}
+
 .ott-badge {
   display: inline-flex;
   align-items: center;
@@ -702,7 +707,7 @@ code {
   inset: 0;
   background-size: cover;
   background-position: center;
-  opacity: 0.35;
+  opacity: 0.62;
   pointer-events: none;
 }
 

@@ -552,6 +552,15 @@ const OTT_LOGO_FILES = {
   JioHotstar: "jiohotstar.png",
 };
 
+function renderOttLogoOnly(ott, prefix = "./") {
+  if (!ott) return "";
+  const logoFile = OTT_LOGO_FILES[ott];
+  if (logoFile) {
+    return `<img class="ott-logo-img" src="${prefix}assets/ott/${escapeHtml(logoFile)}" alt="${escapeHtml(ott)}" loading="lazy" decoding="async" />`;
+  }
+  return escapeHtml(ott);
+}
+
 function renderOttBadge(ott, prefix = "./") {
   if (!ott) return "";
   const logoFile = OTT_LOGO_FILES[ott];
@@ -956,14 +965,13 @@ function renderMoviePage(movie, dataset) {
     </nav>
 
     <article class="movie-detail">
-      ${backdropUrl ? `<div class="detail-backdrop" style="background-image: linear-gradient(180deg, rgba(13,15,20,0.45), rgba(13,15,20,0.98)), url('${escapeHtml(backdropUrl)}');"></div>` : ""}
+      ${backdropUrl ? `<div class="detail-backdrop" style="background-image: linear-gradient(180deg, rgba(13,15,20,0.28) 0%, rgba(13,15,20,0.86) 100%), url('${escapeHtml(backdropUrl)}');"></div>` : ""}
       <div class="detail-layout">
         <div class="detail-poster">
           ${renderPosterArt(movie, "poster-detail")}
         </div>
         <div class="detail-content">
           <div class="detail-badges">
-            ${renderOttBadge(movie.ott, "../")}
             <span class="status-badge status-${escapeHtml(movie.status)}">${escapeHtml(statusLabel)}</span>
             <span class="meta-chip">${escapeHtml(typeLabel)}</span>
             ${movie.rated ? `<span class="meta-chip">${escapeHtml(movie.rated)}</span>` : ""}
@@ -987,7 +995,7 @@ function renderMoviePage(movie, dataset) {
               <dt>OTT Release Date</dt>
               <dd>${escapeHtml(formatDate(movie.releaseDate))}</dd>
             </div>
-            ${movie.ott ? `<div><dt>Where to Stream</dt><dd>${escapeHtml(movie.ott)}</dd></div>` : ""}
+            ${movie.ott ? `<div><dt>Where to Stream</dt><dd>${renderOttLogoOnly(movie.ott, "../")}</dd></div>` : ""}
             ${(Array.isArray(movie.languages) && movie.languages.length ? movie.languages.join(", ") : movie.language) ? `<div><dt>Languages</dt><dd>${escapeHtml(Array.isArray(movie.languages) && movie.languages.length ? movie.languages.join(", ") : movie.language)}</dd></div>` : ""}
             ${movie.director ? `<div><dt>${typeLabel === "Series" ? "Creator / Director" : "Director"}</dt><dd>${escapeHtml(movie.director)}</dd></div>` : ""}
             ${movie.cast?.length ? `<div><dt>Top Cast</dt><dd>${escapeHtml(movie.cast.join(", "))}</dd></div>` : ""}
