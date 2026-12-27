@@ -20,7 +20,19 @@ const MAX_MOVIES = Number.parseInt(process.env.MAX_MOVIES || "40", 10) || 40;
 const RAW_SITE_URL = (process.env.SITE_URL || SITE_CONFIG.siteUrl || "").trim();
 const SITE_URL = RAW_SITE_URL.replace(/\/+$/, "");
 
-const OMDB_CACHE_TTL_MS = 3 * 24 * 60 * 60 * 1000; // 3 days
+const OMDB_TTL_RECENT_MS = 1 * 24 * 60 * 60 * 1000; // < 60 days old: refresh daily
+const OMDB_TTL_ARCHIVE_MS = 7 * 24 * 60 * 60 * 1000; // 2-12 months old: refresh weekly
+const OMDB_TTL_CLASSIC_MS = 30 * 24 * 60 * 60 * 1000; // > 1 year old: refresh monthly
+
+function getOmdbTtlMs(releaseDate) {
+  if (!releaseDate) return OMDB_TTL_RECENT_MS;
+  const parsed = Date.parse(`${releaseDate}T00:00:00Z`);
+  if (Number.isNaN(parsed)) return OMDB_TTL_RECENT_MS;
+  const ageDays = (Date.now() - parsed) / (24 * 60 * 60 * 1000);
+  if (ageDays > 365) return OMDB_TTL_CLASSIC_MS;
+  if (ageDays >= 60) return OMDB_TTL_ARCHIVE_MS;
+  return OMDB_TTL_RECENT_MS;
+}
 
 const STATUS_LABELS = {
   now_playing: "Now Streaming",
@@ -127,6 +139,15 @@ function parseVoteCount(votesStr) {
   return Number.isFinite(num) && num > 0 ? num : null;
 }
 
+function formatCompactVotes(votesStr) {
+  const num = parseVoteCount(votesStr);
+  if (!num) return String(votesStr || "");
+  if (num >= 1_000_000) return `${(num / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
+  if (num >= 10_000) return `${Math.round(num / 1_000)}K`;
+  if (num >= 1_000) return `${(num / 1_000).toFixed(1).replace(/\.0$/, "")}K`;
+  return String(num);
+}
+
 function parseRatingValue(ratingStr) {
   if (!ratingStr || ratingStr === "N/A") return null;
   const num = Number.parseFloat(ratingStr);
@@ -198,12 +219,13 @@ async function saveOmdbCache(cache) {
   await fs.writeFile(OMDB_CACHE_PATH, `${JSON.stringify(cache, null, 2)}\n`, "utf8");
 }
 
-async function fetchOmdbData(imdbId, cache) {
+async function fetchOmdbData(imdbId, cache, releaseDate = "") {
   if (!OMDB_API_KEY || !imdbId) return null;
 
   const existing = cache[imdbId];
   const now = Date.now();
-  if (existing && typeof existing.fetchedAt === "number" && now - existing.fetchedAt < OMDB_CACHE_TTL_MS && existing.data) {
+  const ttlMs = getOmdbTtlMs(releaseDate);
+  if (existing && typeof existing.fetchedAt === "number" && now - existing.fetchedAt < ttlMs && existing.data) {
     return existing.data;
   }
 
@@ -295,7 +317,7 @@ async function enrichExistingMovies() {
     }
 
     if (OMDB_API_KEY && movie.imdbId) {
-      const omdb = await fetchOmdbData(movie.imdbId, omdbCache);
+      const omdb = await fetchOmdbData(movie.imdbId, omdbCache, movie.releaseDate);
       if (omdb) {
         if (omdb.imdbRating) movie.imdbRating = omdb.imdbRating;
         if (omdb.imdbVotes) movie.imdbVotes = omdb.imdbVotes;
@@ -392,7 +414,7 @@ async function fetchLiveTitles() {
 
       // Skip TMDB detail API call if we already have this title's full data + poster
       if (!forceRefresh && existing && existing.posterUrl && existing.overview) {
-        const omdb = existing.imdbId ? await fetchOmdbData(existing.imdbId, omdbCache) : null;
+        const omdb = existing.imdbId ? await fetchOmdbData(existing.imdbId, omdbCache, existing.releaseDate) : null;
         let slug = existing.slug || slugify(existing.title);
         if (usedSlugs.has(slug)) slug = `${slug}-${target.mediaType}-${existing.id}`;
         usedSlugs.add(slug);
@@ -418,7 +440,7 @@ async function fetchLiveTitles() {
       const originalTitle = detail.original_title || detail.original_name || title;
       const releaseDate = detail.release_date || detail.first_air_date || "";
       const imdbId = detail.imdb_id || detail.external_ids?.imdb_id || null;
-      const omdb = await fetchOmdbData(imdbId, omdbCache);
+      const omdb = await fetchOmdbData(imdbId, omdbCache, releaseDate);
 
       const year = getYear(releaseDate);
       let slug = year ? `${slugify(title)}-${year}` : slugify(title);
@@ -599,7 +621,7 @@ function renderOttLogoOnly(movie, prefix = "./") {
     : escapeHtml(ott);
   const watchUrl = getOttWatchUrl(movie);
   if (!watchUrl) return inner;
-  return `<a class="ott-watch-link" href="${escapeHtml(watchUrl)}" target="_blank" rel="noopener noreferrer" title="Watch ${escapeHtml(movie.title)} on ${escapeHtml(ott)}">${inner}<span class="ott-watch-arrow" aria-hidden="true">↗</span></a>`;
+  return `<a class="ott-watch-link" href="${escapeHtml(watchUrl)}" rel="noopener noreferrer" title="Watch ${escapeHtml(movie.title)} on ${escapeHtml(ott)}">${inner}<span class="ott-watch-arrow" aria-hidden="true">↗</span></a>`;
 }
 
 function renderOttBadge(ott, prefix = "./") {
@@ -942,7 +964,7 @@ function renderMoviePage(movie, dataset) {
       ? `<div class="score-box score-tier-${tier}">
            <span class="score-label">IMDb Rating</span>
            <span class="score-value"><span class="star">★</span> ${escapeHtml(movie.imdbRating)}<small>/10</small></span>
-           ${movie.imdbVotes ? `<span class="score-sub">${escapeHtml(movie.imdbVotes)} votes</span>` : ""}
+           ${movie.imdbVotes ? `<span class="score-sub">${escapeHtml(formatCompactVotes(movie.imdbVotes))} votes</span>` : ""}
          </div>`
       : "",
     movie.rottenTomatoes

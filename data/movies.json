@@ -480,14 +480,15 @@
       "title": "Chiranjeevi's Megaverse",
       "originalTitle": "Chiranjeevi's Megaverse",
       "tagline": "",
-      "overview": "Megastar Chiranjeevi's OTT talk show debut on Netflix featuring candid conversations and memorable cinema moments.",
+      "overview": "Marking Megastar Chiranjeevi's OTT talk-show debut, the series brings legendary film icons and cross-generational guests together for candid, face-to-face conversations. Joined by an AI companion named 'Siru' to revisit historic headlines and archival milestones, the show features memorable episodes with the Akkineni family and cinema legend Kamal Haasan.",
       "releaseDate": "2026-12-18",
       "status": "now_playing",
       "type": "Series",
       "ott": "Netflix",
       "runtime": null,
       "genres": [
-        "Talk Show"
+        "Talk Show",
+        "Entertainment"
       ],
       "imdbRating": "6.9",
       "imdbVotes": "106",
@@ -560,7 +561,7 @@
       "title": "The Great Indian Kapil Show: Season 5",
       "originalTitle": "The Great Indian Kapil Show",
       "tagline": "",
-      "overview": "Kapil Sharma returns with celebrity guests, comedy sketches, and unscripted banter in Season 5.",
+      "overview": "Kapil Sharma returns for Season 5 alongside Sunil Grover, Krushna Abhishek, Kiku Sharda, Archana Puran Singh, and Navjot Singh Sidhu in their signature airport-terminal comedy setup. Blending unscripted banter with character sketches and musical acts, the season welcomes film stars, retro legends, sports icons, and public figures.",
       "releaseDate": "2026-09-26",
       "status": "now_playing",
       "type": "Series",
@@ -577,7 +578,12 @@
       "rated": "TV-14",
       "director": "",
       "cast": [
-        "Kapil Sharma"
+        "Kapil Sharma",
+        "Sunil Grover",
+        "Krushna Abhishek",
+        "Kiku Sharda",
+        "Archana Puran Singh",
+        "Navjot Singh Sidhu"
       ],
       "language": "Hindi",
       "langCode": "HI",
@@ -690,7 +696,10 @@
       "ott": "Netflix",
       "runtime": null,
       "genres": [
-        "Drama"
+        "Crime",
+        "Drama",
+        "Mystery",
+        "Thriller"
       ],
       "imdbRating": "6.2",
       "imdbVotes": "1,481",
@@ -726,6 +735,7 @@
       "ott": "Netflix",
       "runtime": null,
       "genres": [
+        "Action",
         "Drama",
         "Thriller"
       ],
@@ -756,14 +766,15 @@
       "title": "Roadies Rebirth: Season 21",
       "originalTitle": "Roadies Rebirth",
       "tagline": "",
-      "overview": "Reality adventure competition streaming weekly episodes on Netflix India.",
+      "overview": "Anchored by returning host Rannvijay Singha, MTV Roadies Season 21 introduces a major OGs vs. NewGs twist—splitting six gang leaders into two rival mega-camps. Veterans Prince Narula, Neha Dhupia, and Nikhil Chinapa face off against Abhishek Malhan, Baseer Ali, and Bani J through immunity battles, tactical alliances, and high-stakes vote-outs.",
       "releaseDate": "2026-10-16",
       "status": "now_playing",
       "type": "Series",
       "ott": "Netflix",
       "runtime": null,
       "genres": [
-        "Reality"
+        "Reality",
+        "Adventure"
       ],
       "imdbRating": null,
       "imdbVotes": null,
@@ -771,7 +782,15 @@
       "metascore": null,
       "rated": null,
       "director": "",
-      "cast": [],
+      "cast": [
+        "Rannvijay Singha",
+        "Prince Narula",
+        "Neha Dhupia",
+        "Nikhil Chinapa",
+        "Abhishek Malhan",
+        "Baseer Ali",
+        "Bani J"
+      ],
       "language": "Hindi",
       "langCode": "HI",
       "languages": [
@@ -1150,7 +1169,7 @@
       "title": "Kalki 2898 AD",
       "originalTitle": "Kalki 2898 AD",
       "tagline": "A new era begins.",
-      "overview": "Set in a dystopian future, a modern-day avatar of Vishnu emerges to protect humanity from dark forces.",
+      "overview": "Set in the dystopian desert city of Kasi in the year 2898 AD, the world is ruled from the floating Complex by the ruthless Supreme Yaskin (Kamal Haasan). When a pregnant test subject named SUM-80 (Deepika Padukone) escapes, bounty hunter Bhairava (Prabhas) sets out to capture her—crossing paths with the immortal warrior Ashwatthama (Amitabh Bachchan), sworn to protect the unborn child.",
       "releaseDate": "2024-08-22",
       "status": "popular",
       "type": "Movie",
@@ -1158,15 +1177,22 @@
       "runtime": 181,
       "genres": [
         "Sci-Fi",
-        "Action"
+        "Action",
+        "Adventure",
+        "Drama"
       ],
       "imdbRating": "7.0",
       "imdbVotes": "77,922",
       "rottenTomatoes": "76%",
       "metascore": "65",
       "rated": "Not Rated",
-      "director": "",
-      "cast": [],
+      "director": "Nag Ashwin",
+      "cast": [
+        "Prabhas",
+        "Amitabh Bachchan",
+        "Deepika Padukone",
+        "Kamal Haasan"
+      ],
       "language": "Telugu",
       "langCode": "TE",
       "languages": [
