@@ -1,7 +1,7 @@
 {
   "isSample": false,
   "region": "IN",
-  "generatedAt": "2026-12-27T13:51:44.392Z",
+  "generatedAt": "2026-12-27T13:56:46.843Z",
   "movies": [
     {
       "id": 900202601,
@@ -1875,6 +1875,511 @@
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/nTkQBI8ldvPByIkxsemGxtKlr8E.jpg",
       "trailerUrl": null,
       "accentHue": 12
+    },
+    {
+      "id": 900202639,
+      "slug": "bigg-boss-2006",
+      "imdbId": null,
+      "title": "Bigg Boss",
+      "originalTitle": "Bigg Boss",
+      "tagline": null,
+      "overview": "Celebrity contestants from television, film, music, and social media move into a heavily monitored, isolated house for over three months. Cut off from the outside world, they navigate daily tasks, shifting alliances, and weekly nominations to survive public evictions.",
+      "releaseDate": "2006-11-03",
+      "latestSeason": "Season 20",
+      "latestSeasonDate": "2026-09-06",
+      "status": "popular",
+      "type": "Series",
+      "ott": "JioHotstar",
+      "runtime": null,
+      "genres": [
+        "Reality",
+        "Drama",
+        "Game Show"
+      ],
+      "imdbRating": null,
+      "imdbVotes": null,
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": null,
+      "cast": [
+        "Salman Khan",
+        "Harsh Machare",
+        "Qazi Touqeer",
+        "Tanmay Singh",
+        "Mahhi Vij",
+        "M.C. Mary Kom"
+      ],
+      "language": "Hindi",
+      "langCode": "HI",
+      "languages": [
+        "Hindi"
+      ],
+      "langCodes": [
+        "HI"
+      ],
+      "posterUrl": null,
+      "backdropUrl": null,
+      "trailerUrl": null,
+      "accentHue": 24
+    },
+    {
+      "id": 900202640,
+      "slug": "pati-patni-aur-panga-2025",
+      "imdbId": null,
+      "title": "Pati Patni Aur Panga",
+      "originalTitle": "Dhamaal with Pati Patni Aur Panga",
+      "tagline": null,
+      "overview": "Real-life celebrity couples step into the spotlight for playful compatibility challenges, candid confessions, and comedic relationship reality checks. Through lighthearted nok-jhok and competitive tasks, pairs test how well they truly know each other.",
+      "releaseDate": "2025-08-02",
+      "latestSeason": "Season 2",
+      "latestSeasonDate": "2026-10-10",
+      "status": "popular",
+      "type": "Series",
+      "ott": "JioHotstar",
+      "runtime": null,
+      "genres": [
+        "Reality",
+        "Comedy",
+        "Game Show"
+      ],
+      "imdbRating": null,
+      "imdbVotes": null,
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": null,
+      "cast": [
+        "Sonali Bendre",
+        "Munawar Faruqui",
+        "Archana Puran Singh",
+        "Parmeet Sethi",
+        "Shabbir Ahluwalia",
+        "Divyanka Tripathi"
+      ],
+      "language": "Hindi",
+      "langCode": "HI",
+      "languages": [
+        "Hindi"
+      ],
+      "langCodes": [
+        "HI"
+      ],
+      "posterUrl": null,
+      "backdropUrl": null,
+      "trailerUrl": null,
+      "accentHue": 340
+    },
+    {
+      "id": 900202641,
+      "slug": "vishakha-2026",
+      "imdbId": null,
+      "title": "Vishakha",
+      "originalTitle": "Vishakha",
+      "tagline": null,
+      "overview": "Homemaker Vishakha leads a sheltered life in a port city until her husband Teja is murdered, exposing his ties to a massive drug syndicate. Caught between ruthless cartel bosses, police scrutiny, and family betrayals, she is forced to step into the criminal underworld to protect her children.",
+      "releaseDate": "2026-12-25",
+      "status": "now_playing",
+      "type": "Series",
+      "ott": "JioHotstar",
+      "runtime": null,
+      "genres": [
+        "Crime",
+        "Drama",
+        "Thriller"
+      ],
+      "imdbRating": null,
+      "imdbVotes": null,
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": "Sudheer Varma",
+      "cast": [
+        "Kajal Aggarwal",
+        "Siva Balaji",
+        "Subbaraju",
+        "Suman Talwar",
+        "Ajay Ghosh",
+        "Seetha"
+      ],
+      "language": "Telugu",
+      "langCode": "TE",
+      "languages": [
+        "Telugu",
+        "Hindi",
+        "Tamil",
+        "Malayalam",
+        "Kannada",
+        "Bengali",
+        "Marathi"
+      ],
+      "langCodes": [
+        "TE",
+        "HI",
+        "TA",
+        "ML",
+        "KN",
+        "BN",
+        "MR"
+      ],
+      "posterUrl": null,
+      "backdropUrl": null,
+      "trailerUrl": null,
+      "accentHue": 10
+    },
+    {
+      "id": 900202642,
+      "slug": "dhai-chaal-2026",
+      "imdbId": null,
+      "title": "Dhai Chaal",
+      "originalTitle": "Dhai Chaal",
+      "tagline": null,
+      "overview": "In Jaipur, second-year college student Mayur Bhardwaj gets pulled into a campus brawl that thrusts him into the cutthroat world of student politics. As university elections heat up, his rise pits him against his former mentor and draws in high-stakes state political players.",
+      "releaseDate": "2026-11-27",
+      "status": "now_playing",
+      "type": "Series",
+      "ott": "JioHotstar",
+      "runtime": null,
+      "genres": [
+        "Drama",
+        "Crime",
+        "Thriller"
+      ],
+      "imdbRating": null,
+      "imdbVotes": null,
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": "Satish Nair, Nav Nirman Singh",
+      "cast": [
+        "Gagan Arora",
+        "Aadil Zafar Khan",
+        "Anjali Tatrari",
+        "Rajesh Kumar",
+        "Paritosh Sand",
+        "Ankit Siwach",
+        "Shraddha Das"
+      ],
+      "language": "Hindi",
+      "langCode": "HI",
+      "languages": [
+        "Hindi",
+        "Tamil",
+        "Telugu",
+        "Bhojpuri"
+      ],
+      "langCodes": [
+        "HI",
+        "TA",
+        "TE",
+        "BH"
+      ],
+      "posterUrl": null,
+      "backdropUrl": null,
+      "trailerUrl": null,
+      "accentHue": 215
+    },
+    {
+      "id": 900202643,
+      "slug": "laughter-chefs-unlimited-entertainment-2024",
+      "imdbId": null,
+      "title": "Laughter Chefs Unlimited Entertainment",
+      "originalTitle": "Laughter Chefs Unlimited Entertainment",
+      "tagline": null,
+      "overview": "Television stars and influencers pair up in a lively kitchen arena to recreate tricky dishes under the watchful eye of Chef Harpal Singh Sokhi. With comedic chaos taking priority over culinary precision, every round turns into an unpredictable comedy cook-off.",
+      "releaseDate": "2024-06-01",
+      "latestSeason": "Season 3",
+      "latestSeasonDate": "2025-11-22",
+      "status": "popular",
+      "type": "Series",
+      "ott": "JioHotstar",
+      "runtime": null,
+      "genres": [
+        "Comedy",
+        "Reality",
+        "Game Show"
+      ],
+      "imdbRating": null,
+      "imdbVotes": null,
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": null,
+      "cast": [
+        "Bharti Singh",
+        "Harpal Singh Sokhi",
+        "Karan Kundrra",
+        "Tejasswi Prakash",
+        "Krushna Abhishek",
+        "Kashmera Shah",
+        "Aly Goni"
+      ],
+      "language": "Hindi",
+      "langCode": "HI",
+      "languages": [
+        "Hindi"
+      ],
+      "langCodes": [
+        "HI"
+      ],
+      "posterUrl": null,
+      "backdropUrl": null,
+      "trailerUrl": null,
+      "accentHue": 38
+    },
+    {
+      "id": 900202644,
+      "slug": "mtv-roadies-2003",
+      "imdbId": null,
+      "title": "MTV Roadies",
+      "originalTitle": "MTV Roadies",
+      "tagline": null,
+      "overview": "Young contestants hit the road across grueling terrain to face extreme physical stunts, psychological twists, and fierce vote-out politics. Guided by competing gang leaders in an OGs-versus-NewGs clash, only those who survive both the tasks and the alliances stay in the race.",
+      "releaseDate": "2003-08-15",
+      "latestSeason": "Season 21",
+      "latestSeasonDate": "2026-10-16",
+      "status": "popular",
+      "type": "Series",
+      "ott": "JioHotstar",
+      "runtime": null,
+      "genres": [
+        "Reality",
+        "Adventure",
+        "Action"
+      ],
+      "imdbRating": null,
+      "imdbVotes": null,
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": null,
+      "cast": [
+        "Rannvijay Singha",
+        "Prince Narula",
+        "Neha Dhupia",
+        "Nikhil Chinapa",
+        "Abhishek Malhan",
+        "Bani J"
+      ],
+      "language": "Hindi",
+      "langCode": "HI",
+      "languages": [
+        "Hindi"
+      ],
+      "langCodes": [
+        "HI"
+      ],
+      "posterUrl": null,
+      "backdropUrl": null,
+      "trailerUrl": null,
+      "accentHue": 2
+    },
+    {
+      "id": 900202645,
+      "slug": "pradhama-drishtya-kuttakkar-2026",
+      "imdbId": null,
+      "title": "Pradhama Drishtya Kuttakkar",
+      "originalTitle": "Pradhama Drishtiya Kuttakkar",
+      "tagline": null,
+      "overview": "Following the martyrdom of her husband, Aleena Abraham joins the police force on compassionate grounds and steps into a male-dominated station. As a rookie constable, she is thrust into a sensitive, high-stakes investigation that tests her courage and sense of justice.",
+      "releaseDate": "2026-12-04",
+      "status": "now_playing",
+      "type": "Movie",
+      "ott": "JioHotstar",
+      "runtime": null,
+      "genres": [
+        "Crime",
+        "Drama",
+        "Mystery",
+        "Thriller"
+      ],
+      "imdbRating": null,
+      "imdbVotes": null,
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": "Shahad Nilambur",
+      "cast": [
+        "Parvathy Thiruvothu",
+        "Mathew Thomas",
+        "Sidharth Bharathan",
+        "Vijayaraghavan",
+        "Unnimaya Prasad",
+        "Vinay Forrt",
+        "R. Parthiban"
+      ],
+      "language": "Malayalam",
+      "langCode": "ML",
+      "languages": [
+        "Malayalam",
+        "Hindi"
+      ],
+      "langCodes": [
+        "ML",
+        "HI"
+      ],
+      "posterUrl": null,
+      "backdropUrl": null,
+      "trailerUrl": null,
+      "accentHue": 205
+    },
+    {
+      "id": 900202646,
+      "slug": "ramayana-part-one-2026",
+      "imdbId": null,
+      "title": "Ramayana",
+      "originalTitle": "Ramayana: Part One",
+      "tagline": null,
+      "overview": "Adapted from Valmiki's epic, Part One traces Prince Rama's early years in Ayodhya, his marriage to Sita, and the royal intrigue that sends them into a fourteen-year forest exile. As they journey into the wilderness, events set the stage for a looming clash with Ravana.",
+      "releaseDate": "2026-12-17",
+      "status": "now_playing",
+      "type": "Movie",
+      "ott": "JioHotstar",
+      "runtime": null,
+      "genres": [
+        "Action",
+        "Adventure",
+        "Drama",
+        "Fantasy"
+      ],
+      "imdbRating": null,
+      "imdbVotes": null,
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": "Nitesh Tiwari",
+      "cast": [
+        "Ranbir Kapoor",
+        "Sai Pallavi",
+        "Yash",
+        "Ravie Dubey",
+        "Sunny Deol",
+        "Arun Govil",
+        "Lara Dutta"
+      ],
+      "language": "Hindi",
+      "langCode": "HI",
+      "languages": [
+        "Hindi",
+        "Tamil",
+        "Telugu",
+        "Kannada",
+        "Malayalam",
+        "English",
+        "Bhojpuri"
+      ],
+      "langCodes": [
+        "HI",
+        "TA",
+        "TE",
+        "KN",
+        "ML",
+        "EN",
+        "BH"
+      ],
+      "posterUrl": null,
+      "backdropUrl": null,
+      "trailerUrl": null,
+      "accentHue": 32
+    },
+    {
+      "id": 900202647,
+      "slug": "dhurandhar-the-revenge-2026",
+      "imdbId": null,
+      "title": "Dhurandhar: The Revenge",
+      "originalTitle": "Dhurandhar: The Revenge",
+      "tagline": null,
+      "overview": "Deep-cover Indian operative Jaskirat Singh Rangi continues operating inside Karachi's criminal underworld as Hamza Ali Mazari. With rival gangs, corrupt officials, and Major Iqbal closing in on Lyari, his covert mission escalates into a personal war.",
+      "releaseDate": "2026-06-05",
+      "status": "popular",
+      "type": "Movie",
+      "ott": "JioHotstar",
+      "runtime": null,
+      "genres": [
+        "Action",
+        "Thriller",
+        "Drama"
+      ],
+      "imdbRating": null,
+      "imdbVotes": null,
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": "Aditya Dhar",
+      "cast": [
+        "Ranveer Singh",
+        "Arjun Rampal",
+        "Sanjay Dutt",
+        "R. Madhavan",
+        "Sara Arjun",
+        "Rakesh Bedi",
+        "Yami Gautam"
+      ],
+      "language": "Hindi",
+      "langCode": "HI",
+      "languages": [
+        "Hindi",
+        "Tamil",
+        "Telugu",
+        "Malayalam",
+        "Kannada"
+      ],
+      "langCodes": [
+        "HI",
+        "TA",
+        "TE",
+        "ML",
+        "KN"
+      ],
+      "posterUrl": null,
+      "backdropUrl": null,
+      "trailerUrl": null,
+      "accentHue": 0
+    },
+    {
+      "id": 900202648,
+      "slug": "naam-shabana-2017",
+      "imdbId": null,
+      "title": "Naam Shabana",
+      "originalTitle": "Naam Shabana",
+      "tagline": null,
+      "overview": "After her close friend is killed in a brutal altercation, college student Shabana Khan is approached by a covert Indian intelligence agency. Offered a chance at justice, she undergoes grueling combat and espionage training to become an undercover operative.",
+      "releaseDate": "2017-03-31",
+      "status": "popular",
+      "type": "Movie",
+      "ott": "JioHotstar",
+      "runtime": null,
+      "genres": [
+        "Action",
+        "Thriller",
+        "Drama"
+      ],
+      "imdbRating": null,
+      "imdbVotes": null,
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": "Shivam Nair",
+      "cast": [
+        "Taapsee Pannu",
+        "Manoj Bajpayee",
+        "Prithviraj Sukumaran",
+        "Akshay Kumar",
+        "Anupam Kher",
+        "Danny Denzongpa"
+      ],
+      "language": "Hindi",
+      "langCode": "HI",
+      "languages": [
+        "Hindi"
+      ],
+      "langCodes": [
+        "HI"
+      ],
+      "posterUrl": null,
+      "backdropUrl": null,
+      "trailerUrl": null,
+      "accentHue": 220
     }
   ]
 }
