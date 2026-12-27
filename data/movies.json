@@ -1,96 +1,165 @@
 {
   "isSample": false,
   "region": "IN",
-  "generatedAt": "2026-12-27T00:00:00.000Z",
+  "generatedAt": "2026-12-27T10:19:40.528Z",
   "movies": [
     {
       "id": 900202601,
       "slug": "hail-mary-2026",
-      "imdbId": null,
+      "imdbId": "tt44090225",
       "title": "Hail Mary",
       "originalTitle": "Hail Mary",
       "tagline": "",
-      "overview": "A Malayalam investigative crime-drama starring Kunchacko Boban as an unassuming school bus driver drawn into a decades-old disappearance.",
+      "overview": "Based on G. R. Indugopan's work, a Kochi school bus driver's life is thrown into turmoil when a decades-old missing-person case resurfaces.",
       "releaseDate": "2026-12-24",
       "status": "now_playing",
       "type": "Movie",
       "ott": "Netflix",
       "runtime": 152,
-      "genres": ["Crime", "Drama", "Mystery"],
+      "genres": [
+        "Crime",
+        "Drama",
+        "Mystery"
+      ],
       "imdbRating": "7.6",
       "imdbVotes": null,
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
       "director": "Vishnu Revikumar",
-      "cast": ["Kunchacko Boban"],
+      "cast": [
+        "Kunchacko Boban",
+        "Anu Sithara",
+        "Suraj Venjaramoodu",
+        "Suhasini Maniratnam",
+        "Vinay Forrt"
+      ],
       "language": "Malayalam",
       "langCode": "ML",
-      "posterUrl": null,
-      "backdropUrl": null,
+      "languages": [
+        "Malayalam",
+        "Hindi",
+        "Tamil",
+        "Telugu",
+        "Kannada"
+      ],
+      "langCodes": [
+        "ML",
+        "HI",
+        "TA",
+        "TE",
+        "KN"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/3AwDx1ltLo7ueIe625XyfBeVuu1.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/79U66ITUw5N0mbJ6v7s1BntJsv5.jpg",
       "trailerUrl": null,
       "accentHue": 196
     },
     {
       "id": 900202602,
       "slug": "om-operation-mole-2026",
-      "imdbId": null,
+      "imdbId": "tt34515768",
       "title": "O.M: Operation Mole",
       "originalTitle": "O.M: Operation Mole",
       "tagline": "",
-      "overview": "A Tamil spy action-thriller starring Dhanush as an undercover operative and Sai Pallavi as an upright police officer infiltrating a ruthless smuggling syndicate.",
+      "overview": "A special task force officer and an undercover agent team up to dismantle a cross-border red sandalwood smuggling syndicate along the Andhra-Tamil Nadu border.",
       "releaseDate": "2026-12-18",
       "status": "now_playing",
       "type": "Movie",
       "ott": "Netflix",
       "runtime": null,
-      "genres": ["Action", "Crime", "Thriller"],
+      "genres": [
+        "Action",
+        "Crime",
+        "Thriller"
+      ],
       "imdbRating": "7.9",
       "imdbVotes": null,
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
       "director": "Rajkumar Periasamy",
-      "cast": ["Dhanush", "Mammootty", "Sai Pallavi", "Sreeleela"],
+      "cast": [
+        "Dhanush",
+        "Mammootty",
+        "Sai Pallavi",
+        "Sreeleela",
+        "Naseeruddin Shah"
+      ],
       "language": "Tamil",
       "langCode": "TA",
-      "posterUrl": null,
-      "backdropUrl": null,
+      "languages": [
+        "Tamil",
+        "Hindi",
+        "Telugu",
+        "Malayalam",
+        "Kannada"
+      ],
+      "langCodes": [
+        "TA",
+        "HI",
+        "TE",
+        "ML",
+        "KN"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/gWWedXJXLrEaKCTrC4nMPPumDSb.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/j5jCctDZAN1uV0NJGnikQ9O38kr.jpg",
       "trailerUrl": null,
       "accentHue": 350
     },
     {
       "id": 900202603,
       "slug": "chor-nikal-ke-bhaga-2-2026",
-      "imdbId": null,
+      "imdbId": "tt38354266",
       "title": "Chor Nikal Ke Bhaga 2",
       "originalTitle": "Chor Nikal Ke Bhaga 2",
       "tagline": "",
-      "overview": "Sequel to the heist thriller bringing back Yami Gautam Dhar as Neha Grover, pulled into a high-stakes royal crown theft aboard a luxury cruise ship.",
+      "overview": "Cornered in Bangkok, master thief Neha Grover is blackmailed into pulling off a high-stakes royal crown heist aboard a luxury cruise ship.",
       "releaseDate": "2026-12-17",
       "status": "now_playing",
       "type": "Movie",
       "ott": "Netflix",
       "runtime": null,
-      "genres": ["Heist", "Thriller"],
+      "genres": [
+        "Heist",
+        "Crime",
+        "Thriller"
+      ],
       "imdbRating": "7.3",
       "imdbVotes": null,
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
-      "director": "",
-      "cast": ["Yami Gautam Dhar", "Sunny Kaushal", "Sharad Kelkar"],
+      "director": "Ajay Singh",
+      "cast": [
+        "Yami Gautam Dhar",
+        "Sunny Kaushal",
+        "Sharad Kelkar",
+        "Shreyaa Chaudhry"
+      ],
       "language": "Hindi",
       "langCode": "HI",
-      "posterUrl": null,
-      "backdropUrl": null,
+      "languages": [
+        "Hindi",
+        "Tamil",
+        "Telugu",
+        "English"
+      ],
+      "langCodes": [
+        "HI",
+        "TA",
+        "TE",
+        "EN"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/9SmqfBuxlnybVeeV0IziY4N2rCv.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/hflmFzOxsxxBrHifrGfMiohqJEw.jpg",
       "trailerUrl": null,
       "accentHue": 22
     },
     {
       "id": 900202604,
       "slug": "udta-teer-2026",
-      "imdbId": null,
+      "imdbId": "tt31806773",
       "title": "Udta Teer",
       "originalTitle": "Udta Teer",
       "tagline": "",
@@ -100,25 +169,351 @@
       "type": "Movie",
       "ott": "Netflix",
       "runtime": null,
-      "genres": ["Action", "Comedy"],
+      "genres": [
+        "Action",
+        "Comedy"
+      ],
       "imdbRating": "6.7",
       "imdbVotes": null,
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
       "director": "",
-      "cast": ["Ayushmann Khurrana", "Sara Ali Khan"],
+      "cast": [
+        "Ayushmann Khurrana",
+        "Sara Ali Khan"
+      ],
       "language": "Hindi",
       "langCode": "HI",
-      "posterUrl": null,
-      "backdropUrl": null,
+      "languages": [
+        "Hindi"
+      ],
+      "langCodes": [
+        "HI"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/tvICKypVlW7Iio4KVs7NousbSKi.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/kh8Fh3Dj77L3O0LHZeBrisH8jKv.jpg",
       "trailerUrl": null,
       "accentHue": 40
     },
     {
+      "id": 900202608,
+      "slug": "prahaar-the-nikam-story-2026",
+      "imdbId": "tt28773062",
+      "title": "Prahaar: The Untold Story of Ujjwal Nikam",
+      "originalTitle": "Prahaar",
+      "tagline": "",
+      "overview": "Biographical legal drama starring Rajkummar Rao as renowned public prosecutor Ujjwal Nikam.",
+      "releaseDate": "2026-12-11",
+      "status": "now_playing",
+      "type": "Movie",
+      "ott": "Netflix",
+      "runtime": null,
+      "genres": [
+        "Biography",
+        "Drama"
+      ],
+      "imdbRating": "7.8",
+      "imdbVotes": null,
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": "Avinash Arun",
+      "cast": [
+        "Rajkummar Rao",
+        "Wamiqa Gabbi",
+        "Jaideep Ahlawat",
+        "Lalit Prabhakar"
+      ],
+      "language": "Hindi",
+      "langCode": "HI",
+      "languages": [
+        "Hindi"
+      ],
+      "langCodes": [
+        "HI"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/xDmIlymL7XAmWQGlhppFlYhYGD8.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/tLhBTwfpQyQTGjR0UqWK6nLsp3k.jpg",
+      "trailerUrl": null,
+      "accentHue": 14
+    },
+    {
+      "id": 900202609,
+      "slug": "john-doe-2026",
+      "imdbId": "tt49855692",
+      "title": "John Doe",
+      "originalTitle": "John Doe",
+      "tagline": "",
+      "overview": "A gripping Tamil psychological crime thriller starring Arjun Das.",
+      "releaseDate": "2026-12-11",
+      "status": "now_playing",
+      "type": "Movie",
+      "ott": "Netflix",
+      "runtime": null,
+      "genres": [
+        "Crime",
+        "Thriller"
+      ],
+      "imdbRating": null,
+      "imdbVotes": null,
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": "",
+      "cast": [
+        "Arjun Das",
+        "Sanchana Natarajan",
+        "Srishti Singh",
+        "Zaara Vineet"
+      ],
+      "language": "Tamil",
+      "langCode": "TA",
+      "languages": [
+        "Tamil",
+        "Hindi",
+        "Telugu",
+        "Kannada",
+        "Malayalam"
+      ],
+      "langCodes": [
+        "TA",
+        "HI",
+        "TE",
+        "KN",
+        "ML"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/hitsDI6jkuuJRdbC8KZPHeGaqb9.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/nd9flg6MHtBYxzJ1hkuuJsdZVr0.jpg",
+      "trailerUrl": null,
+      "accentHue": 228
+    },
+    {
+      "id": 900202610,
+      "slug": "scene-2026",
+      "imdbId": "tt38192494",
+      "title": "Scene",
+      "originalTitle": "Scene",
+      "tagline": "",
+      "overview": "A high-energy Tamil action-comedy thriller featuring Suriya, Nazriya Nazim, Naslen, and Tovino Thomas.",
+      "releaseDate": "2026-12-04",
+      "status": "now_playing",
+      "type": "Movie",
+      "ott": "Netflix",
+      "runtime": null,
+      "genres": [
+        "Action",
+        "Comedy",
+        "Thriller"
+      ],
+      "imdbRating": null,
+      "imdbVotes": null,
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": "",
+      "cast": [
+        "Suriya",
+        "Nazriya Nazim",
+        "Naslen",
+        "Tovino Thomas"
+      ],
+      "language": "Tamil",
+      "langCode": "TA",
+      "languages": [
+        "Tamil",
+        "Hindi",
+        "Telugu",
+        "Malayalam",
+        "Kannada"
+      ],
+      "langCodes": [
+        "TA",
+        "HI",
+        "TE",
+        "ML",
+        "KN"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/kfc4w3OX8QsFm8f9MPUdmGheNl3.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/uCWVDfnITA1vemQ3WlPAafg4F5n.jpg",
+      "trailerUrl": null,
+      "accentHue": 308
+    },
+    {
+      "id": 900202611,
+      "slug": "proxies-2026",
+      "imdbId": "tt38973703",
+      "title": "Proxies",
+      "originalTitle": "Proxies",
+      "tagline": "",
+      "overview": "A Spanish mystery crime thriller starring Eduard Fernández, Mario Casas, and Blanca Suárez.",
+      "releaseDate": "2026-12-11",
+      "status": "now_playing",
+      "type": "Movie",
+      "ott": "Netflix",
+      "runtime": null,
+      "genres": [
+        "Crime",
+        "Mystery",
+        "Thriller"
+      ],
+      "imdbRating": null,
+      "imdbVotes": null,
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": "",
+      "cast": [
+        "Eduard Fernández",
+        "Mario Casas",
+        "Blanca Suárez",
+        "Nicolás Francella"
+      ],
+      "language": "Spanish",
+      "langCode": "ES",
+      "languages": [
+        "Spanish",
+        "Hindi",
+        "English"
+      ],
+      "langCodes": [
+        "ES",
+        "HI",
+        "EN"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/3WZXLIvgxsz2S9DcGEgsg4mYa5l.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/o8lwVSOsDpSrnxPi3C10lx1bPj3.jpg",
+      "trailerUrl": null,
+      "accentHue": 260
+    },
+    {
+      "id": 900202612,
+      "slug": "bouma-2026",
+      "imdbId": "tt44878818",
+      "title": "Bouma",
+      "originalTitle": "Bouma",
+      "tagline": "",
+      "overview": "A Malayalam gothic mystery horror-thriller starring Dileesh Pothan, Sagar Surya, and Aditi Balan.",
+      "releaseDate": "2026-12-10",
+      "status": "now_playing",
+      "type": "Movie",
+      "ott": "Netflix",
+      "runtime": null,
+      "genres": [
+        "Horror",
+        "Mystery",
+        "Thriller"
+      ],
+      "imdbRating": null,
+      "imdbVotes": null,
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": "",
+      "cast": [
+        "Dileesh Pothan",
+        "Sagar Surya",
+        "Vineeth",
+        "Aditi Balan",
+        "Lenaa"
+      ],
+      "language": "Malayalam",
+      "langCode": "ML",
+      "languages": [
+        "Malayalam"
+      ],
+      "langCodes": [
+        "ML"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/l526Yk6NJeEhxSx9dmRMPOwt3tT.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/4tD7acmUkvWklzOYEHjyYJ6VWMl.jpg",
+      "trailerUrl": null,
+      "accentHue": 170
+    },
+    {
+      "id": 900202613,
+      "slug": "ene-repeat-2026",
+      "imdbId": "tt37501891",
+      "title": "ENE Repeat",
+      "originalTitle": "ENE Repeat",
+      "tagline": "",
+      "overview": "Sequel to Ee Nagaraniki Emaindi bringing back the buddy comedy gang for another chaotic reunion.",
+      "releaseDate": "2026-12-17",
+      "status": "now_playing",
+      "type": "Movie",
+      "ott": "Netflix",
+      "runtime": null,
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "imdbRating": null,
+      "imdbVotes": null,
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": "",
+      "cast": [
+        "Vishwak Sen",
+        "Srinath Maganti",
+        "Abhinav Gomatam",
+        "Venkatesh Kakumanu"
+      ],
+      "language": "Telugu",
+      "langCode": "TE",
+      "languages": [
+        "Telugu"
+      ],
+      "langCodes": [
+        "TE"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/qMBlRfQNusaUhhBAIcHmforVTW5.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/emoRIi1MdtinzkHBGxCZoQRmRh.jpg",
+      "trailerUrl": null,
+      "accentHue": 52
+    },
+    {
+      "id": 900202614,
+      "slug": "chiranjeevis-megaverse-2026",
+      "imdbId": "tt50276390",
+      "title": "Chiranjeevi's Megaverse",
+      "originalTitle": "Chiranjeevi's Megaverse",
+      "tagline": "",
+      "overview": "Megastar Chiranjeevi's OTT talk show debut on Netflix featuring candid conversations and memorable cinema moments.",
+      "releaseDate": "2026-12-18",
+      "status": "now_playing",
+      "type": "Series",
+      "ott": "Netflix",
+      "runtime": null,
+      "genres": [
+        "Talk Show"
+      ],
+      "imdbRating": null,
+      "imdbVotes": null,
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": "",
+      "cast": [
+        "Chiranjeevi"
+      ],
+      "language": "Telugu",
+      "langCode": "TE",
+      "languages": [
+        "Telugu"
+      ],
+      "langCodes": [
+        "TE"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/67MbrgXNABnxDLjlUnhuwZZ6sUJ.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/rWITTWzAFe71WanMicnz6tgdXaE.jpg",
+      "trailerUrl": null,
+      "accentHue": 8
+    },
+    {
       "id": 900202605,
       "slug": "o-saathi-re-2026",
-      "imdbId": null,
+      "imdbId": "tt35933285",
       "title": "O Saathi Re: The Shape of Desire",
       "originalTitle": "O Saathi Re",
       "tagline": "",
@@ -128,25 +523,78 @@
       "type": "Series",
       "ott": "Netflix",
       "runtime": null,
-      "genres": ["Romance", "Drama"],
+      "genres": [
+        "Romance",
+        "Drama"
+      ],
       "imdbRating": null,
       "imdbVotes": null,
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
       "director": "Arif Ali",
-      "cast": ["Avinash Tiwary", "Aditi Rao Hydari", "Arjun Rampal", "Ahsaas Channa"],
+      "cast": [
+        "Avinash Tiwary",
+        "Aditi Rao Hydari",
+        "Arjun Rampal",
+        "Ahsaas Channa"
+      ],
       "language": "Hindi",
       "langCode": "HI",
-      "posterUrl": null,
-      "backdropUrl": null,
+      "languages": [
+        "Hindi"
+      ],
+      "langCodes": [
+        "HI"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/q78xp8RCNfotnRUWPCG4PcJ7Onl.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/wBgaYDh5tlhursrrOt2kKuxu76s.jpg",
       "trailerUrl": null,
       "accentHue": 320
     },
     {
+      "id": 900202615,
+      "slug": "the-great-indian-kapil-show-s5-2026",
+      "imdbId": "tt30003786",
+      "title": "The Great Indian Kapil Show: Season 5",
+      "originalTitle": "The Great Indian Kapil Show",
+      "tagline": "",
+      "overview": "Kapil Sharma returns with celebrity guests, comedy sketches, and unscripted banter in Season 5.",
+      "releaseDate": "2026-09-26",
+      "status": "now_playing",
+      "type": "Series",
+      "ott": "Netflix",
+      "runtime": null,
+      "genres": [
+        "Comedy",
+        "Talk Show"
+      ],
+      "imdbRating": null,
+      "imdbVotes": null,
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": "",
+      "cast": [
+        "Kapil Sharma"
+      ],
+      "language": "Hindi",
+      "langCode": "HI",
+      "languages": [
+        "Hindi"
+      ],
+      "langCodes": [
+        "HI"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/3KMCmGDlYLlJ8zGOhCs6f3FZcnj.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/w8L2oVjsSRZdZ1Wcszot9cKZMRO.jpg",
+      "trailerUrl": null,
+      "accentHue": 292
+    },
+    {
       "id": 900202606,
       "slug": "unaccustomed-earth-2026",
-      "imdbId": null,
+      "imdbId": "tt36634761",
       "title": "Unaccustomed Earth",
       "originalTitle": "Unaccustomed Earth",
       "tagline": "",
@@ -156,25 +604,39 @@
       "type": "Series",
       "ott": "Netflix",
       "runtime": null,
-      "genres": ["Drama"],
+      "genres": [
+        "Drama"
+      ],
       "imdbRating": null,
       "imdbVotes": null,
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
       "director": "",
-      "cast": ["Freida Pinto", "Siddharth", "Sarayu Blue", "Indraneil Sengupta", "Justin Bartha"],
+      "cast": [
+        "Freida Pinto",
+        "Siddharth",
+        "Sarayu Blue",
+        "Indraneil Sengupta",
+        "Justin Bartha"
+      ],
       "language": "English",
       "langCode": "EN",
-      "posterUrl": null,
-      "backdropUrl": null,
+      "languages": [
+        "English"
+      ],
+      "langCodes": [
+        "EN"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/1XV6J5bX6u9AW0HdFKnxUOnsRob.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/2W6rxhgnn4aG8zyIcUK1FUHcCC5.jpg",
       "trailerUrl": null,
       "accentHue": 204
     },
     {
       "id": 900202607,
       "slug": "akka-the-protectors-2026",
-      "imdbId": null,
+      "imdbId": "tt29625288",
       "title": "Akka: The Protectors",
       "originalTitle": "Akka",
       "tagline": "",
@@ -184,20 +646,143 @@
       "type": "Series",
       "ott": "Netflix",
       "runtime": null,
-      "genres": ["Crime", "Thriller"],
+      "genres": [
+        "Crime",
+        "Thriller"
+      ],
       "imdbRating": null,
       "imdbVotes": null,
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
       "director": "Dharmaraj Shetty",
-      "cast": ["Keerthy Suresh", "Radhika Apte", "Tanvi Azmi", "Vishak Nair"],
+      "cast": [
+        "Keerthy Suresh",
+        "Radhika Apte",
+        "Tanvi Azmi",
+        "Vishak Nair"
+      ],
       "language": "Hindi",
       "langCode": "HI",
+      "languages": [
+        "Hindi"
+      ],
+      "langCodes": [
+        "HI"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/tdnHaR0vlKMQbjmaCs2V3LDmzSd.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/cVUKFfws4upCB4ytz5uGIONIiRc.jpg",
+      "trailerUrl": null,
+      "accentHue": 286
+    },
+    {
+      "id": 900202616,
+      "slug": "chaalchitra-the-sacred-frame-2026",
+      "imdbId": "tt51129935",
+      "title": "Chaalchitra: The Sacred Frame",
+      "originalTitle": "Chaalchitra: The Sacred Frame",
+      "tagline": "",
+      "overview": "Season 1 streaming on Netflix India.",
+      "releaseDate": "2026-12-04",
+      "status": "now_playing",
+      "type": "Series",
+      "ott": "Netflix",
+      "runtime": null,
+      "genres": [
+        "Drama"
+      ],
+      "imdbRating": null,
+      "imdbVotes": null,
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": "",
+      "cast": [],
+      "language": "Hindi",
+      "langCode": "HI",
+      "languages": [
+        "Hindi"
+      ],
+      "langCodes": [
+        "HI"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/8InzascY5JnUKayBUbi3lhaCFmh.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/mCNOnmUVzDqYwUFV7oZN3hktC5Q.jpg",
+      "trailerUrl": null,
+      "accentHue": 135
+    },
+    {
+      "id": 900202617,
+      "slug": "trinity-2026",
+      "imdbId": "tt37433759",
+      "title": "Trinity",
+      "originalTitle": "Trinity",
+      "tagline": "",
+      "overview": "Season 1 streaming on Netflix India.",
+      "releaseDate": "2026-12-01",
+      "status": "now_playing",
+      "type": "Series",
+      "ott": "Netflix",
+      "runtime": null,
+      "genres": [
+        "Drama",
+        "Thriller"
+      ],
+      "imdbRating": null,
+      "imdbVotes": null,
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": "",
+      "cast": [],
+      "language": "English",
+      "langCode": "EN",
+      "languages": [
+        "English"
+      ],
+      "langCodes": [
+        "EN"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/d5n8wccPZ9UVr4Qx8SpYvXCER4R.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/mlOTB1YfrXxDBxlZLwJWF5CG1GM.jpg",
+      "trailerUrl": null,
+      "accentHue": 244
+    },
+    {
+      "id": 900202618,
+      "slug": "roadies-rebirth-s21-2026",
+      "imdbId": null,
+      "title": "Roadies Rebirth: Season 21",
+      "originalTitle": "Roadies Rebirth",
+      "tagline": "",
+      "overview": "Reality adventure competition streaming weekly episodes on Netflix India.",
+      "releaseDate": "2026-10-16",
+      "status": "now_playing",
+      "type": "Series",
+      "ott": "Netflix",
+      "runtime": null,
+      "genres": [
+        "Reality"
+      ],
+      "imdbRating": null,
+      "imdbVotes": null,
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": "",
+      "cast": [],
+      "language": "Hindi",
+      "langCode": "HI",
+      "languages": [
+        "Hindi"
+      ],
+      "langCodes": [
+        "HI"
+      ],
       "posterUrl": null,
       "backdropUrl": null,
       "trailerUrl": null,
-      "accentHue": 286
+      "accentHue": 18
     },
     {
       "id": 26458038,
@@ -207,23 +792,47 @@
       "originalTitle": "Manjummel Boys",
       "tagline": "Based on a true survival story.",
       "overview": "A tight-knit group of friends from Manjummel, Kochi travel to Kodaikanal, where their trip turns into a harrowing rescue mission after one of them falls into the restricted Guna Caves.",
-      "releaseDate": "2024-02-22",
+      "releaseDate": "2024-05-05",
       "status": "popular",
       "type": "Movie",
       "ott": "JioHotstar",
       "runtime": 135,
-      "genres": ["Survival", "Thriller", "Drama"],
+      "genres": [
+        "Survival",
+        "Thriller",
+        "Drama"
+      ],
       "imdbRating": "8.2",
       "imdbVotes": "35K+",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
       "director": "Chidambaram",
-      "cast": ["Soubin Shahir", "Sreenath Bhasi", "Deepak Parambol", "Balu Varghese", "Ganapathi S. Poduval"],
+      "cast": [
+        "Soubin Shahir",
+        "Sreenath Bhasi",
+        "Deepak Parambol",
+        "Balu Varghese",
+        "Ganapathi S. Poduval"
+      ],
       "language": "Malayalam",
       "langCode": "ML",
-      "posterUrl": null,
-      "backdropUrl": null,
+      "languages": [
+        "Malayalam",
+        "Hindi",
+        "Tamil",
+        "Telugu",
+        "Kannada"
+      ],
+      "langCodes": [
+        "ML",
+        "HI",
+        "TA",
+        "TE",
+        "KN"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/bswrtewwthpsh6nABiqKevU4UBI.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/zGsHpuMN412VyzJZZnQeq4lMdjF.jpg",
       "trailerUrl": null,
       "accentHue": 188
     },
@@ -240,18 +849,34 @@
       "type": "Series",
       "ott": "Prime Video",
       "runtime": null,
-      "genres": ["Comedy", "Drama"],
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
       "imdbRating": "9.0",
       "imdbVotes": "118K+",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
       "director": "The Viral Fever (TVF)",
-      "cast": ["Jitendra Kumar", "Raghubir Yadav", "Neena Gupta", "Faisal Malik", "Chandan Roy", "Sanvikaa"],
+      "cast": [
+        "Jitendra Kumar",
+        "Raghubir Yadav",
+        "Neena Gupta",
+        "Faisal Malik",
+        "Chandan Roy",
+        "Sanvikaa"
+      ],
       "language": "Hindi",
       "langCode": "HI",
-      "posterUrl": null,
-      "backdropUrl": null,
+      "languages": [
+        "Hindi"
+      ],
+      "langCodes": [
+        "HI"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/88SrKf1qnkhiCUp4HYkETyWPuoy.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/iZ8EtGAqKWZdRJPzWfFseNfVxjh.jpg",
       "trailerUrl": null,
       "accentHue": 154
     },
@@ -268,18 +893,34 @@
       "type": "Series",
       "ott": "SonyLIV",
       "runtime": 50,
-      "genres": ["Biography", "Crime", "Drama"],
+      "genres": [
+        "Biography",
+        "Crime",
+        "Drama"
+      ],
       "imdbRating": "9.3",
       "imdbVotes": "175K+",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
       "director": "Hansal Mehta",
-      "cast": ["Pratik Gandhi", "Shreya Dhanwanthary", "Hemant Kher", "Chirag Vohra", "Sharib Hashmi"],
+      "cast": [
+        "Pratik Gandhi",
+        "Shreya Dhanwanthary",
+        "Hemant Kher",
+        "Chirag Vohra",
+        "Sharib Hashmi"
+      ],
       "language": "Hindi",
       "langCode": "HI",
-      "posterUrl": null,
-      "backdropUrl": null,
+      "languages": [
+        "Hindi"
+      ],
+      "langCodes": [
+        "HI"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/cBVPwBSVNSVtQocQfyHPFqoIohj.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/tTYP1npvBU90NthceezScfXGiOl.jpg",
       "trailerUrl": null,
       "accentHue": 272
     },
@@ -291,23 +932,37 @@
       "originalTitle": "12th Fail",
       "tagline": "Restart.",
       "overview": "Inspired by a true story, Manoj Kumar Sharma overcomes extreme poverty and academic setbacks to pursue the UPSC civil services exam with unwavering determination.",
-      "releaseDate": "2023-10-27",
+      "releaseDate": "2023-12-29",
       "status": "popular",
       "type": "Movie",
       "ott": "JioHotstar",
       "runtime": 146,
-      "genres": ["Biography", "Drama"],
+      "genres": [
+        "Biography",
+        "Drama"
+      ],
       "imdbRating": "8.6",
       "imdbVotes": "50K+",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
       "director": "Vidhu Vinod Chopra",
-      "cast": ["Vikrant Massey", "Medha Shankr", "Anant V. Joshi", "Anshumaan Pushkar"],
+      "cast": [
+        "Vikrant Massey",
+        "Medha Shankr",
+        "Anant V. Joshi",
+        "Anshumaan Pushkar"
+      ],
       "language": "Hindi",
       "langCode": "HI",
-      "posterUrl": null,
-      "backdropUrl": null,
+      "languages": [
+        "Hindi"
+      ],
+      "langCodes": [
+        "HI"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/eebUPRI4Z5e1Z7Hev4JZAwMIFkX.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/6RV2o8PBCEyw9ylOWViV1CtULIF.jpg",
       "trailerUrl": null,
       "accentHue": 212
     },
@@ -319,23 +974,43 @@
       "originalTitle": "Maharaja",
       "tagline": "Every piece fits.",
       "overview": "A quiet barber walks into a police station to report his stolen dustbin named Lakshmi, setting off a taut investigation full of unexpected twists.",
-      "releaseDate": "2024-06-14",
+      "releaseDate": "2024-07-12",
       "status": "popular",
       "type": "Movie",
       "ott": "Netflix",
       "runtime": 140,
-      "genres": ["Action", "Crime", "Thriller"],
+      "genres": [
+        "Action",
+        "Crime",
+        "Thriller"
+      ],
       "imdbRating": "8.3",
       "imdbVotes": "45K+",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
       "director": "Nithilan Swaminathan",
-      "cast": ["Vijay Sethupathi"],
+      "cast": [
+        "Vijay Sethupathi"
+      ],
       "language": "Tamil",
       "langCode": "TA",
-      "posterUrl": null,
-      "backdropUrl": null,
+      "languages": [
+        "Tamil",
+        "Hindi",
+        "Telugu",
+        "Malayalam",
+        "Kannada"
+      ],
+      "langCodes": [
+        "TA",
+        "HI",
+        "TE",
+        "ML",
+        "KN"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/s0m4TM1XRAftQStgKpw024RvkJo.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/ot1UteJ1TL3xWuhkLRNzBULw4KJ.jpg",
       "trailerUrl": null,
       "accentHue": 352
     },
@@ -347,23 +1022,38 @@
       "originalTitle": "Laapataa Ladies",
       "tagline": "Two brides swapped on a train.",
       "overview": "In 2001 rural India, two young brides are accidentally swapped during a chaotic train journey, sparking a heartfelt search and unexpected self-discovery.",
-      "releaseDate": "2024-03-01",
+      "releaseDate": "2024-04-26",
       "status": "popular",
       "type": "Movie",
       "ott": "Netflix",
       "runtime": 124,
-      "genres": ["Comedy", "Drama"],
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
       "imdbRating": "8.3",
       "imdbVotes": "63K+",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
       "director": "Kiran Rao",
-      "cast": ["Nitanshi Goel", "Pratibha Ranta", "Sparsh Shrivastava", "Ravi Kishan", "Chhaya Kadam"],
+      "cast": [
+        "Nitanshi Goel",
+        "Pratibha Ranta",
+        "Sparsh Shrivastava",
+        "Ravi Kishan",
+        "Chhaya Kadam"
+      ],
       "language": "Hindi",
       "langCode": "HI",
-      "posterUrl": null,
-      "backdropUrl": null,
+      "languages": [
+        "Hindi"
+      ],
+      "langCodes": [
+        "HI"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/yXt07MYeiyQRzS69PMHy0BPjCGP.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/uUVXEEyMsyWxrcbmAppUCYg6egV.jpg",
       "trailerUrl": null,
       "accentHue": 24
     },
@@ -380,18 +1070,32 @@
       "type": "Movie",
       "ott": "ZEE5",
       "runtime": 132,
-      "genres": ["Drama", "Courtroom"],
+      "genres": [
+        "Drama",
+        "Courtroom"
+      ],
       "imdbRating": "8.0",
       "imdbVotes": null,
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
       "director": "Apoorv Singh Karki",
-      "cast": ["Manoj Bajpayee", "Adrija Sinha", "Surya Mohan Kulshrestha", "Vipin Sharma"],
+      "cast": [
+        "Manoj Bajpayee",
+        "Adrija Sinha",
+        "Surya Mohan Kulshrestha",
+        "Vipin Sharma"
+      ],
       "language": "Hindi",
       "langCode": "HI",
-      "posterUrl": null,
-      "backdropUrl": null,
+      "languages": [
+        "Hindi"
+      ],
+      "langCodes": [
+        "HI"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/i8wMjVoQOyo9XUOrQk60WCcklCj.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/w2FsfkRBuoh9CXWWj0wdFiMkSBB.jpg",
       "trailerUrl": null,
       "accentHue": 328
     },
@@ -403,12 +1107,16 @@
       "originalTitle": "Dune: Part Two",
       "tagline": "Long live the fighters.",
       "overview": "Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family, facing a choice between love and the fate of the universe.",
-      "releaseDate": "2024-03-01",
+      "releaseDate": "2024-08-01",
       "status": "popular",
       "type": "Movie",
       "ott": "JioHotstar",
       "runtime": 165,
-      "genres": ["Sci-Fi", "Adventure", "Action"],
+      "genres": [
+        "Sci-Fi",
+        "Adventure",
+        "Action"
+      ],
       "imdbRating": "8.5",
       "imdbVotes": "720K+",
       "rottenTomatoes": null,
@@ -418,8 +1126,16 @@
       "cast": [],
       "language": "English",
       "langCode": "EN",
-      "posterUrl": null,
-      "backdropUrl": null,
+      "languages": [
+        "English",
+        "Hindi"
+      ],
+      "langCodes": [
+        "EN",
+        "HI"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/24Ov8wnusgnzXwjV1eDm0Lzo5da.jpg",
       "trailerUrl": null,
       "accentHue": 34
     },
@@ -431,12 +1147,15 @@
       "originalTitle": "Kalki 2898 AD",
       "tagline": "A new era begins.",
       "overview": "Set in a dystopian future, a modern-day avatar of Vishnu emerges to protect humanity from dark forces.",
-      "releaseDate": "2024-06-27",
+      "releaseDate": "2024-08-22",
       "status": "popular",
       "type": "Movie",
       "ott": "Prime Video",
       "runtime": 181,
-      "genres": ["Sci-Fi", "Action"],
+      "genres": [
+        "Sci-Fi",
+        "Action"
+      ],
       "imdbRating": "7.0",
       "imdbVotes": "71K+",
       "rottenTomatoes": null,
@@ -446,8 +1165,20 @@
       "cast": [],
       "language": "Telugu",
       "langCode": "TE",
-      "posterUrl": null,
-      "backdropUrl": null,
+      "languages": [
+        "Telugu",
+        "Tamil",
+        "Malayalam",
+        "Kannada"
+      ],
+      "langCodes": [
+        "TE",
+        "TA",
+        "ML",
+        "KN"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/rstcAnBeCkxNQjNp3YXrF6IP1tW.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/seAIZLEq2Il2psjMUREDbSdRmbu.jpg",
       "trailerUrl": null,
       "accentHue": 46
     }

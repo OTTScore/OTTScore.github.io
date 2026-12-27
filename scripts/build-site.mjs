@@ -230,10 +230,104 @@ async function fetchOmdbData(imdbId, cache) {
   return existing?.data || null;
 }
 
+async function enrichExistingMovies() {
+  const raw = JSON.parse(await fs.readFile(MOVIES_JSON_PATH, "utf8"));
+  const movies = Array.isArray(raw?.movies) ? raw.movies : [];
+  const base = "https://api.themoviedb.org/3";
+  let skipped = 0;
+  let updated = 0;
+
+  for (const movie of movies) {
+    // Already has a poster -> do not query TMDB again
+    if (movie.posterUrl) {
+      skipped++;
+      continue;
+    }
+
+    const endpoint = movie.type === "Series" ? "tv" : "movie";
+    const year = getYear(movie.releaseDate);
+    const query = encodeURIComponent(movie.originalTitle || movie.title);
+    const yearParam = year ? (endpoint === "tv" ? `&first_air_date_year=${year}` : `&year=${year}`) : "";
+    const expectedLang = (movie.langCode || "").toLowerCase();
+
+    const pickBestHit = (results) => {
+      if (!Array.isArray(results) || results.length === 0) return null;
+      if (expectedLang) {
+        const langMatch =
+          results.find((r) => r.original_language === expectedLang && r.poster_path) ||
+          results.find((r) => r.original_language === expectedLang);
+        if (langMatch) return langMatch;
+        // Avoid grabbing an unrelated foreign/English poster for Indian regional titles
+        if (["ml", "ta", "te", "hi", "kn"].includes(expectedLang)) return null;
+      }
+      return results.find((r) => r.poster_path) || results[0];
+    };
+
+    try {
+      let search = await fetchJson(
+        `${base}/search/${endpoint}?api_key=${encodeURIComponent(TMDB_API_KEY)}&query=${query}${yearParam}&language=en-US`
+      );
+      let hit = pickBestHit(search.results);
+
+      // Retry without year filter if exact year didn't match (e.g. OTT date in 2026 vs theatrical)
+      if (!hit && yearParam) {
+        search = await fetchJson(
+          `${base}/search/${endpoint}?api_key=${encodeURIComponent(TMDB_API_KEY)}&query=${query}&language=en-US`
+        );
+        hit = pickBestHit(search.results);
+      }
+
+      if (hit) {
+        if (hit.poster_path) movie.posterUrl = `https://image.tmdb.org/t/p/w500${hit.poster_path}`;
+        if (hit.backdrop_path && !movie.backdropUrl) {
+          movie.backdropUrl = `https://image.tmdb.org/t/p/w1280${hit.backdrop_path}`;
+        }
+        if (!movie.imdbId) {
+          const ext = await fetchJson(
+            `${base}/${endpoint}/${hit.id}/external_ids?api_key=${encodeURIComponent(TMDB_API_KEY)}`
+          );
+          if (ext?.imdb_id) movie.imdbId = ext.imdb_id;
+        }
+        updated++;
+      }
+    } catch (err) {
+      console.warn(`TMDB poster lookup skipped for "${movie.title}": ${err.message}`);
+    }
+  }
+
+  const dataset = {
+    ...raw,
+    isSample: false,
+    generatedAt: new Date().toISOString(),
+    movies,
+  };
+  await fs.writeFile(MOVIES_JSON_PATH, `${JSON.stringify(dataset, null, 2)}\n`, "utf8");
+  console.log(`TMDB enrich: skipped ${skipped} titles (already have posters), updated ${updated} titles.`);
+  return dataset;
+}
+
+async function loadExistingMoviesMap() {
+  const byId = new Map();
+  const byTitle = new Map();
+  try {
+    const raw = JSON.parse(await fs.readFile(MOVIES_JSON_PATH, "utf8"));
+    for (const m of raw?.movies || []) {
+      const mediaType = m.type === "Series" ? "tv" : "movie";
+      if (m.id) byId.set(`${mediaType}:${m.id}`, m);
+      if (m.title) byTitle.set(`${mediaType}:${slugify(m.title)}`, m);
+    }
+  } catch {
+    // No existing movies.json yet
+  }
+  return { byId, byTitle };
+}
+
 async function fetchLiveTitles() {
   console.log(`Fetching latest movies & series from TMDB (region: ${TMDB_REGION}, max: ${MAX_MOVIES})...`);
   const base = "https://api.themoviedb.org/3";
   const q = `api_key=${encodeURIComponent(TMDB_API_KEY)}&language=en-US&region=${encodeURIComponent(TMDB_REGION)}`;
+  const forceRefresh = process.env.FORCE_REFRESH === "true";
+  const existingMap = await loadExistingMoviesMap();
 
   const [nowPlaying, upcoming, popularMovies, onAirTv, popularTv] = await Promise.all([
     fetchJson(`${base}/movie/now_playing?${q}&page=1`),
@@ -253,7 +347,7 @@ async function fetchLiveTitles() {
       const key = `${mediaType}:${item.id}`;
       if (seen.has(key)) continue;
       seen.add(key);
-      targets.push({ id: item.id, mediaType, status });
+      targets.push({ id: item.id, title, mediaType, status });
       added++;
       if (added >= limit) break;
     }
@@ -269,13 +363,40 @@ async function fetchLiveTitles() {
   const omdbCache = await loadOmdbCache();
   const usedSlugs = new Set();
   const movies = [];
+  let reusedCount = 0;
+  let fetchedCount = 0;
 
   for (const target of selected) {
     try {
       const isTv = target.mediaType === "tv";
+      const existing =
+        existingMap.byId.get(`${target.mediaType}:${target.id}`) ||
+        existingMap.byTitle.get(`${target.mediaType}:${slugify(target.title)}`);
+
+      // Skip TMDB detail API call if we already have this title's full data + poster
+      if (!forceRefresh && existing && existing.posterUrl && existing.overview) {
+        const omdb = existing.imdbId ? await fetchOmdbData(existing.imdbId, omdbCache) : null;
+        let slug = existing.slug || slugify(existing.title);
+        if (usedSlugs.has(slug)) slug = `${slug}-${target.mediaType}-${existing.id}`;
+        usedSlugs.add(slug);
+        movies.push({
+          ...existing,
+          slug,
+          status: target.status,
+          imdbRating: omdb?.imdbRating || existing.imdbRating || null,
+          imdbVotes: omdb?.imdbVotes || existing.imdbVotes || null,
+          rottenTomatoes: omdb?.rottenTomatoes || existing.rottenTomatoes || null,
+          metascore: omdb?.metascore || existing.metascore || null,
+          rated: omdb?.rated || existing.rated || null,
+        });
+        reusedCount++;
+        continue;
+      }
+
       const detail = await fetchJson(
         `${base}/${target.mediaType}/${target.id}?api_key=${encodeURIComponent(TMDB_API_KEY)}&language=en-US&append_to_response=credits,videos,external_ids,watch/providers`
       );
+      fetchedCount++;
       const title = detail.title || detail.name;
       const originalTitle = detail.original_title || detail.original_name || title;
       const releaseDate = detail.release_date || detail.first_air_date || "";
@@ -362,13 +483,21 @@ async function fetchLiveTitles() {
 
   await fs.mkdir(DATA_DIR, { recursive: true });
   await fs.writeFile(MOVIES_JSON_PATH, `${JSON.stringify(dataset, null, 2)}\n`, "utf8");
-  console.log(`Fetched ${movies.length} live titles and saved data/movies.json.`);
+  console.log(`Reused ${reusedCount} cached titles, fetched ${fetchedCount} new titles from TMDB, saved data/movies.json.`);
   return dataset;
 }
 
 async function loadDataset() {
   if (TMDB_API_KEY) {
-    return fetchLiveTitles();
+    if (process.env.DISCOVER === "true") {
+      return fetchLiveTitles();
+    }
+    try {
+      await fs.access(MOVIES_JSON_PATH);
+      return enrichExistingMovies();
+    } catch {
+      return fetchLiveTitles();
+    }
   }
 
   try {
@@ -406,9 +535,8 @@ function renderPosterArt(movie, sizeClass = "") {
 function renderRatingPill(movie) {
   const displayScore = movie.imdbRating || movie.tmdbRating;
   const tier = getRatingTier(displayScore);
-  const votesBadge = movie.imdbVotes ? `<span class="rating-votes">· ${escapeHtml(movie.imdbVotes)}</span>` : "";
   if (movie.imdbRating) {
-    return `<span class="rating-pill rating-${tier}" title="IMDb rating"><span class="star" aria-hidden="true">★</span> ${escapeHtml(movie.imdbRating)}${votesBadge}</span>`;
+    return `<span class="rating-pill rating-${tier}" title="IMDb rating"><span class="star" aria-hidden="true">★</span> ${escapeHtml(movie.imdbRating)}</span>`;
   }
   if (movie.tmdbRating) {
     return `<span class="rating-pill rating-${tier}" title="TMDB rating"><span class="star" aria-hidden="true">★</span> ${escapeHtml(movie.tmdbRating)} <small>TMDB</small></span>`;
@@ -519,7 +647,11 @@ function renderIndexPage(dataset) {
   ).sort((a, b) => a.localeCompare(b));
 
   const langCodes = Array.from(
-    new Set(dataset.movies.map((m) => m.langCode || "").filter(Boolean))
+    new Set(
+      dataset.movies.flatMap((m) =>
+        Array.isArray(m.langCodes) && m.langCodes.length ? m.langCodes : (m.langCode ? [m.langCode] : [])
+      )
+    )
   ).sort((a, b) => a.localeCompare(b));
 
   const sampleBanner = dataset.isSample
@@ -534,8 +666,14 @@ function renderIndexPage(dataset) {
       const statusLabel = STATUS_LABELS[movie.status] || "Title";
       const typeLabel = movie.type || "Movie";
       const langCode = movie.langCode || "";
+      const langCodes = Array.isArray(movie.langCodes) && movie.langCodes.length
+        ? movie.langCodes
+        : (langCode ? [langCode] : []);
+      const languagesList = Array.isArray(movie.languages) && movie.languages.length
+        ? movie.languages
+        : (movie.language ? [movie.language] : []);
       const ratingNum = movie.imdbRating || movie.tmdbRating || "0";
-      const searchBlob = [movie.title, movie.originalTitle, movie.ott, movie.type, movie.language, langCode, movie.director, ...(movie.genres || []), ...(movie.cast || [])]
+      const searchBlob = [movie.title, movie.originalTitle, movie.ott, movie.type, ...languagesList, ...langCodes, movie.director, ...(movie.genres || []), ...(movie.cast || [])]
         .join(" ")
         .toLowerCase();
       return `
@@ -545,7 +683,7 @@ function renderIndexPage(dataset) {
           data-search="${escapeHtml(searchBlob)}"
           data-status="${escapeHtml(movie.status)}"
           data-ott="${escapeHtml(movie.ott || "")}"
-          data-lang="${escapeHtml(langCode)}"
+          data-langs="${escapeHtml(langCodes.join("|"))}"
           data-type="${escapeHtml(typeLabel)}"
           data-genres="${escapeHtml((movie.genres || []).join("|"))}"
           data-rating="${escapeHtml(ratingNum)}"
@@ -846,12 +984,12 @@ function renderMoviePage(movie, dataset) {
 
           <dl class="detail-facts">
             <div>
-              <dt>Release Date</dt>
+              <dt>OTT Release Date</dt>
               <dd>${escapeHtml(formatDate(movie.releaseDate))}</dd>
             </div>
             ${movie.ott ? `<div><dt>Where to Stream</dt><dd>${escapeHtml(movie.ott)}</dd></div>` : ""}
-            ${movie.language ? `<div><dt>Language</dt><dd>${escapeHtml(movie.language)}</dd></div>` : ""}
-            ${movie.director ? `<div><dt>${typeLabel === "Series" ? "Creator" : "Director"}</dt><dd>${escapeHtml(movie.director)}</dd></div>` : ""}
+            ${(Array.isArray(movie.languages) && movie.languages.length ? movie.languages.join(", ") : movie.language) ? `<div><dt>Languages</dt><dd>${escapeHtml(Array.isArray(movie.languages) && movie.languages.length ? movie.languages.join(", ") : movie.language)}</dd></div>` : ""}
+            ${movie.director ? `<div><dt>${typeLabel === "Series" ? "Creator / Director" : "Director"}</dt><dd>${escapeHtml(movie.director)}</dd></div>` : ""}
             ${movie.cast?.length ? `<div><dt>Top Cast</dt><dd>${escapeHtml(movie.cast.join(", "))}</dd></div>` : ""}
           </dl>
 

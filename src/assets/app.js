@@ -103,13 +103,13 @@ if (grid) {
     for (const card of cards) {
       const searchBlob = card.dataset.search || "";
       const cardOtt = card.dataset.ott || "";
-      const cardLang = card.dataset.lang || "";
+      const cardLangs = (card.dataset.langs || "").split("|").filter(Boolean);
       const cardType = card.dataset.type || "";
       const cardRating = Number(card.dataset.rating || 0);
 
       const ottMatch = ott === "all" || cardOtt === ott;
       const ratingMatch = minRating <= 0 || cardRating >= minRating;
-      const langMatch = lang === "all" || cardLang === lang;
+      const langMatch = lang === "all" || cardLangs.includes(lang);
       const typeMatch = type === "all" || cardType === type;
       const queryMatch = !query || searchBlob.includes(query);
 
