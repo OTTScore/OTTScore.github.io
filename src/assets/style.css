@@ -113,10 +113,11 @@ code {
 }
 
 .brand-wordmark {
-  font-size: 1.2rem;
+  font-size: clamp(0.95rem, 2.2vw, 1.15rem);
   font-weight: 800;
   letter-spacing: -0.02em;
   color: #f8fafc;
+  line-height: 1.2;
 }
 
 .brand-ott {
@@ -170,7 +171,23 @@ code {
 
 /* Hero & Toolbar */
 .hero {
-  padding: 2.5rem 0 1.25rem;
+  padding: 2rem 0 1.25rem;
+}
+
+.hero-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  margin-bottom: 1.4rem;
+}
+
+.hero-logo {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid var(--border-strong);
+  flex-shrink: 0;
 }
 
 .hero-kicker {
@@ -184,15 +201,15 @@ code {
 
 .hero h1 {
   margin: 0;
-  font-size: clamp(1.9rem, 4vw, 3rem);
-  line-height: 1.12;
+  font-size: clamp(1.65rem, 3.6vw, 2.55rem);
+  line-height: 1.14;
   letter-spacing: -0.03em;
 }
 
 .hero-subtitle {
-  margin: 0.65rem 0 1.5rem;
+  margin: 0.45rem 0 0;
   color: var(--text-muted);
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   max-width: 640px;
 }
 
@@ -205,6 +222,15 @@ code {
   border-radius: var(--radius);
   background: var(--bg-elevated);
   border: 1px solid var(--border);
+}
+
+.toolbar-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(19, 23, 32, 0.96);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
 }
 
 .search-input {
@@ -471,14 +497,21 @@ code {
 .ott-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.18rem 0.5rem;
-  border-radius: 6px;
-  font-size: 0.72rem;
+  gap: 0.4rem;
+  padding: 0.24rem 0.6rem;
+  border-radius: 7px;
+  font-size: 0.76rem;
   font-weight: 700;
   color: var(--ott-color);
   background: color-mix(in srgb, var(--ott-color) 16%, transparent);
   border: 1px solid color-mix(in srgb, var(--ott-color) 38%, transparent);
+}
+
+.ott-icon {
+  width: 15px;
+  height: 15px;
+  display: block;
+  flex-shrink: 0;
 }
 
 .ott-dot {

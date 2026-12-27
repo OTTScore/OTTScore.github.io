@@ -407,10 +407,27 @@ function renderRatingPill(movie) {
   return `<span class="rating-pill rating-unrated">NR</span>`;
 }
 
+function getOttIconSvg(ott) {
+  switch (ott) {
+    case "Netflix":
+      return `<svg class="ott-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#B20710" d="M5 2h4l5.5 20h-4z"/><path fill="#E50914" d="M5 2h4v20H5zm10 0h4v20h-4z"/><path fill="#E50914" d="M5 2l10 20h4L9 2z"/></svg>`;
+    case "JioHotstar":
+      return `<svg class="ott-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1F80E0" d="M12 2l2.6 6.7L22 9.5l-5.4 4.7 1.7 7.1L12 17.5l-6.3 3.8 1.7-7.1L2 9.5l7.4-.8z"/></svg>`;
+    case "Prime Video":
+      return `<svg class="ott-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00A8E1" d="M4 7.5C4 6.1 5.1 5 6.5 5h11C18.9 5 20 6.1 20 7.5v9c0 1.4-1.1 2.5-2.5 2.5h-11C5.1 19 4 17.9 4 16.5v-9z"/><path fill="#0d0f14" d="M10 9l6 3-6 3V9z"/></svg>`;
+    case "SonyLIV":
+      return `<svg class="ott-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#A855F7"/><path fill="#fff" d="M9.5 8.5l6.5 3.5-6.5 3.5v-7z"/></svg>`;
+    case "ZEE5":
+      return `<svg class="ott-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#EC4899"/><path fill="#fff" d="M8 8.5h8l-5.2 5H16v2H8l5.2-5H8v-2z"/></svg>`;
+    default:
+      return `<span class="ott-dot" aria-hidden="true"></span>`;
+  }
+}
+
 function renderOttBadge(ott) {
   if (!ott) return "";
   const color = getOttColor(ott);
-  return `<span class="ott-badge" style="--ott-color: ${escapeHtml(color)};"><span class="ott-dot" aria-hidden="true"></span>${escapeHtml(ott)}</span>`;
+  return `<span class="ott-badge" style="--ott-color: ${escapeHtml(color)};">${getOttIconSvg(ott)}<span>${escapeHtml(ott)}</span></span>`;
 }
 
 function renderSiteHeader(prefix = "./") {
@@ -424,7 +441,7 @@ function renderSiteHeader(prefix = "./") {
       <div class="container header-inner">
         <a class="brand" href="${prefix}index.html" aria-label="${escapeHtml(SITE_CONFIG.siteName)} home">
           <img class="brand-logo" src="${prefix}assets/logo.jpg" alt="" width="44" height="44" />
-          <span class="brand-wordmark"><span class="brand-ott">OTT</span>Score</span>
+          <span class="brand-wordmark"><span class="brand-ott">OTT</span>Score: Movies and Web Series Ratings</span>
         </a>
         <nav class="site-nav" aria-label="Main navigation">
           <a href="${prefix}index.html#movies">Explore</a>
@@ -442,14 +459,14 @@ function renderSiteFooter(dataset) {
       <div class="container footer-inner">
         <div>
           <p class="footer-brand">${escapeHtml(SITE_CONFIG.siteName)}</p>
-          <p class="footer-note">Last updated ${escapeHtml(updated)} · Region: ${escapeHtml(dataset.region || TMDB_REGION)}</p>
+          <p class="footer-note">Last updated ${escapeHtml(updated)}</p>
         </div>
       </div>
     </footer>
   `;
 }
 
-function renderLayout({ title, description, canonicalUrl, ogImage, jsonLd, prefix, bodyContent, dataset, extraScripts = "" }) {
+function renderLayout({ title, description, canonicalUrl, ogImage, jsonLd, prefix, bodyContent, dataset, showHeader = true, extraScripts = "" }) {
   const fullCanonical = canonicalUrl ? `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />` : "";
   const ogUrl = canonicalUrl ? `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />` : "";
   const ogImg = ogImage ? `<meta property="og:image" content="${escapeHtml(ogImage)}" />` : "";
@@ -480,7 +497,7 @@ function renderLayout({ title, description, canonicalUrl, ogImage, jsonLd, prefi
   ${ldBlock}
 </head>
 <body>
-  ${renderSiteHeader(prefix)}
+  ${showHeader ? renderSiteHeader(prefix) : ""}
   <main class="container">
     ${bodyContent}
   </main>
@@ -549,7 +566,6 @@ function renderIndexPage(dataset) {
               <h3 class="movie-title">${escapeHtml(movie.title)}</h3>
               <p class="movie-meta">
                 <span>${escapeHtml(year || "TBA")}</span>
-                ${langCode ? `<span>·</span><span class="lang-chip">${escapeHtml(langCode)}</span>` : ""}
                 <span>·</span>
                 <span>${escapeHtml(typeLabel)}</span>
               </p>
@@ -565,66 +581,68 @@ function renderIndexPage(dataset) {
     .join("\n");
 
   const ottOptions = ottOptionsList.map((o) => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join("");
-  const langOptions = langCodes.map((l) => `<option value="${escapeHtml(l)}">${escapeHtml(l)} — ${escapeHtml(languageName(l.toLowerCase()))}</option>`).join("");
+  const langOptions = langCodes.map((l) => `<option value="${escapeHtml(l)}">${escapeHtml(languageName(l.toLowerCase()))}</option>`).join("");
 
   const bodyContent = `
     ${sampleBanner}
     <section class="hero">
-      <h1>${escapeHtml(SITE_CONFIG.siteTitle || `${SITE_CONFIG.siteName}: Movies and Web Series Ratings`)}</h1>
-      <p class="hero-subtitle">${escapeHtml(SITE_CONFIG.siteTagline)}</p>
-
-      <div class="toolbar" id="movies">
-        <label class="sr-only" for="movie-search">Search movies or web series</label>
-        <input
-          id="movie-search"
-          class="search-input"
-          type="search"
-          placeholder="Search movies, series, OTT (Netflix, JioHotstar, Prime)…"
-          autocomplete="off"
-        />
-
-        <div class="select-group">
-          <label class="sr-only" for="ott-filter">Filter by OTT platform</label>
-          <select id="ott-filter" class="select-control">
-            <option value="all">All OTTs</option>
-            ${ottOptions}
-          </select>
-
-          <label class="sr-only" for="rating-filter">Minimum IMDb rating</label>
-          <select id="rating-filter" class="select-control">
-            <option value="0">All Ratings</option>
-            <option value="6">6.0+ IMDb</option>
-            <option value="7">7.0+ IMDb</option>
-            <option value="8">8.0+ IMDb</option>
-          </select>
-
-          <label class="sr-only" for="lang-filter">Filter by language</label>
-          <select id="lang-filter" class="select-control">
-            <option value="all">All Langs</option>
-            ${langOptions}
-          </select>
-
-          <label class="sr-only" for="type-filter">Filter by type</label>
-          <select id="type-filter" class="select-control">
-            <option value="all">All Types</option>
-            <option value="Movie">Movies</option>
-            <option value="Series">Series</option>
-          </select>
-
-          <label class="sr-only" for="sort-select">Sort titles</label>
-          <select id="sort-select" class="select-control">
-            <option value="rating">Top Rated</option>
-            <option value="newest">Newest</option>
-            <option value="votes">Most Votes</option>
-            <option value="title">Title A–Z</option>
-          </select>
-        </div>
-      </div>
-      <div class="results-row">
-        <p class="results-count" id="results-count">Showing ${dataset.movies.length} titles</p>
-        <button type="button" class="reset-link" id="reset-filters" hidden>Reset filters</button>
+      <div class="hero-brand-row">
+        <img class="hero-logo" src="./assets/logo.jpg" alt="${escapeHtml(SITE_CONFIG.siteName)}" width="72" height="72" />
+        <h1>${escapeHtml(SITE_CONFIG.siteTitle || `${SITE_CONFIG.siteName}: Movies and Web Series Ratings`)}</h1>
       </div>
     </section>
+
+    <div class="toolbar toolbar-sticky" id="movies">
+      <label class="sr-only" for="movie-search">Search movies or web series</label>
+      <input
+        id="movie-search"
+        class="search-input"
+        type="search"
+        placeholder="Search movies, series, OTT (Netflix, JioHotstar, Prime)…"
+        autocomplete="off"
+      />
+
+      <div class="select-group">
+        <label class="sr-only" for="ott-filter">Filter by OTT platform</label>
+        <select id="ott-filter" class="select-control">
+          <option value="all">All OTTs</option>
+          ${ottOptions}
+        </select>
+
+        <label class="sr-only" for="rating-filter">Minimum IMDb rating</label>
+        <select id="rating-filter" class="select-control">
+          <option value="0">All Ratings</option>
+          <option value="6">6.0+ IMDb</option>
+          <option value="7">7.0+ IMDb</option>
+          <option value="8">8.0+ IMDb</option>
+        </select>
+
+        <label class="sr-only" for="lang-filter">Filter by language</label>
+        <select id="lang-filter" class="select-control">
+          <option value="all">All Langs</option>
+          ${langOptions}
+        </select>
+
+        <label class="sr-only" for="type-filter">Filter by type</label>
+        <select id="type-filter" class="select-control">
+          <option value="all">All Types</option>
+          <option value="Movie">Movies</option>
+          <option value="Series">Series</option>
+        </select>
+
+        <label class="sr-only" for="sort-select">Sort titles</label>
+        <select id="sort-select" class="select-control">
+          <option value="rating">Top Rated</option>
+          <option value="newest">Newest</option>
+          <option value="votes">Most Votes</option>
+          <option value="title">Title A–Z</option>
+        </select>
+      </div>
+    </div>
+    <div class="results-row">
+      <p class="results-count" id="results-count">Showing ${dataset.movies.length} titles</p>
+      <button type="button" class="reset-link" id="reset-filters" hidden>Reset filters</button>
+    </div>
 
     <section class="movie-grid" id="movie-grid" aria-label="Movies and web series">
       ${movieCards}
@@ -654,6 +672,7 @@ function renderIndexPage(dataset) {
     prefix: "./",
     bodyContent,
     dataset,
+    showHeader: false,
     extraScripts: `<script type="module" src="./assets/app.js"></script>`,
   });
 }
@@ -709,7 +728,7 @@ function renderMoviePage(movie, dataset) {
             </div>
             <div class="movie-card-body">
               <h3 class="movie-title">${escapeHtml(m.title)}</h3>
-              <p class="movie-meta">${escapeHtml(y || "TBA")}${m.langCode ? ` · <span class="lang-chip">${escapeHtml(m.langCode)}</span>` : ""}</p>
+              <p class="movie-meta">${escapeHtml(y || "TBA")}${m.type ? ` · ${escapeHtml(m.type)}` : ""}</p>
               <div class="card-bottom-row">${renderOttBadge(m.ott)}</div>
             </div>
           </a>
@@ -793,7 +812,6 @@ function renderMoviePage(movie, dataset) {
           <div class="detail-badges">
             ${renderOttBadge(movie.ott)}
             <span class="status-badge status-${escapeHtml(movie.status)}">${escapeHtml(statusLabel)}</span>
-            ${movie.langCode ? `<span class="meta-chip">${escapeHtml(movie.langCode)}</span>` : ""}
             <span class="meta-chip">${escapeHtml(typeLabel)}</span>
             ${movie.rated ? `<span class="meta-chip">${escapeHtml(movie.rated)}</span>` : ""}
             ${runtimeLabel ? `<span class="meta-chip">${escapeHtml(runtimeLabel)}</span>` : ""}
