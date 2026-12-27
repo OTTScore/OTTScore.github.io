@@ -78,8 +78,6 @@ document.addEventListener("click", (event) => {
     }
     trackEvent("movie_card_click", {
       movie_title: movieEl.dataset.movieTitle || "",
-      imdb_id: movieEl.dataset.imdbId || "",
-      status: movieEl.dataset.movieStatus || "",
     });
   }
 });
