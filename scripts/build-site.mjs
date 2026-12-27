@@ -518,7 +518,8 @@ async function loadDataset() {
 function renderPosterArt(movie, sizeClass = "") {
   const poster = safeUrl(movie.posterUrl);
   if (poster) {
-    return `<img class="poster-img ${sizeClass}" src="${escapeHtml(poster)}" alt="${escapeHtml(movie.title)} poster" loading="lazy" decoding="async" />`;
+    const isHero = sizeClass.includes("poster-detail");
+    return `<img class="poster-img ${sizeClass}" src="${escapeHtml(poster)}" alt="${escapeHtml(movie.title)} poster" loading="${isHero ? "eager" : "lazy"}"${isHero ? ' fetchpriority="high"' : ""} decoding="async" />`;
   }
   const hue = Number.isFinite(movie.accentHue) ? movie.accentHue : hueFromId(movie.id);
   const year = getYear(movie.releaseDate);
@@ -965,7 +966,7 @@ function renderMoviePage(movie, dataset) {
     </nav>
 
     <article class="movie-detail">
-      ${backdropUrl ? `<div class="detail-backdrop" style="background-image: linear-gradient(180deg, rgba(13,15,20,0.28) 0%, rgba(13,15,20,0.86) 100%), url('${escapeHtml(backdropUrl)}');"></div>` : ""}
+      ${backdropUrl ? `<div class="detail-backdrop" style="background-image: linear-gradient(110deg, rgba(13,15,20,0.82) 0%, rgba(13,15,20,0.46) 58%, rgba(13,15,20,0.78) 100%), url('${escapeHtml(backdropUrl)}');"></div>` : ""}
       <div class="detail-layout">
         <div class="detail-poster">
           ${renderPosterArt(movie, "poster-detail")}

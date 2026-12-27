@@ -893,6 +893,10 @@ code {
   font-size: 1.35rem;
 }
 
+.related-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 /* Interactive Mini Color-Ball Puzzle Section */
 .puzzle-section {
   margin: 2.75rem 0;
@@ -1129,6 +1133,11 @@ code {
 
   .detail-poster {
     max-width: 240px;
+    margin: 0 auto;
+  }
+
+  .related-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .promo-dots-art {
