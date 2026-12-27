@@ -1,7 +1,7 @@
 {
   "isSample": false,
   "region": "IN",
-  "generatedAt": "2026-12-27T10:19:40.528Z",
+  "generatedAt": "2026-12-27T11:25:30.092Z",
   "movies": [
     {
       "id": 900202601,
@@ -119,6 +119,7 @@
       "status": "now_playing",
       "type": "Movie",
       "ott": "Netflix",
+      "ottUrl": "https://www.netflix.com/title/81786740",
       "runtime": null,
       "genres": [
         "Heist",
@@ -175,7 +176,7 @@
       ],
       "imdbRating": "6.7",
       "imdbVotes": null,
-      "rottenTomatoes": null,
+      "rottenTomatoes": "50%",
       "metascore": null,
       "rated": null,
       "director": "",
@@ -255,8 +256,8 @@
         "Crime",
         "Thriller"
       ],
-      "imdbRating": null,
-      "imdbVotes": null,
+      "imdbRating": "6.8",
+      "imdbVotes": "4.1K",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
@@ -306,7 +307,7 @@
         "Comedy",
         "Thriller"
       ],
-      "imdbRating": null,
+      "imdbRating": "7.9",
       "imdbVotes": null,
       "rottenTomatoes": null,
       "metascore": null,
@@ -447,7 +448,7 @@
         "Comedy",
         "Drama"
       ],
-      "imdbRating": null,
+      "imdbRating": "6.8",
       "imdbVotes": null,
       "rottenTomatoes": null,
       "metascore": null,
@@ -527,7 +528,7 @@
         "Romance",
         "Drama"
       ],
-      "imdbRating": null,
+      "imdbRating": "4.5",
       "imdbVotes": null,
       "rottenTomatoes": null,
       "metascore": null,
@@ -569,11 +570,11 @@
         "Comedy",
         "Talk Show"
       ],
-      "imdbRating": null,
-      "imdbVotes": null,
+      "imdbRating": "6.5",
+      "imdbVotes": "36,264",
       "rottenTomatoes": null,
       "metascore": null,
-      "rated": null,
+      "rated": "TV-14",
       "director": "",
       "cast": [
         "Kapil Sharma"
@@ -607,8 +608,8 @@
       "genres": [
         "Drama"
       ],
-      "imdbRating": null,
-      "imdbVotes": null,
+      "imdbRating": "6.1",
+      "imdbVotes": "523",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
@@ -650,7 +651,7 @@
         "Crime",
         "Thriller"
       ],
-      "imdbRating": null,
+      "imdbRating": "4.9",
       "imdbVotes": null,
       "rottenTomatoes": null,
       "metascore": null,
@@ -803,7 +804,7 @@
         "Drama"
       ],
       "imdbRating": "8.2",
-      "imdbVotes": "35K+",
+      "imdbVotes": "35,320",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
@@ -854,10 +855,10 @@
         "Drama"
       ],
       "imdbRating": "9.0",
-      "imdbVotes": "118K+",
+      "imdbVotes": "123,349",
       "rottenTomatoes": null,
       "metascore": null,
-      "rated": null,
+      "rated": "TV-14",
       "director": "The Viral Fever (TVF)",
       "cast": [
         "Jitendra Kumar",
@@ -892,17 +893,18 @@
       "status": "popular",
       "type": "Series",
       "ott": "SonyLIV",
+      "ottUrl": "https://www.sonyliv.com/shows/scam-1992-the-harshad-mehta-story-1700000292",
       "runtime": 50,
       "genres": [
         "Biography",
         "Crime",
         "Drama"
       ],
-      "imdbRating": "9.3",
-      "imdbVotes": "175K+",
+      "imdbRating": "9.2",
+      "imdbVotes": "175,440",
       "rottenTomatoes": null,
       "metascore": null,
-      "rated": null,
+      "rated": "TV-14",
       "director": "Hansal Mehta",
       "cast": [
         "Pratik Gandhi",
@@ -941,9 +943,9 @@
         "Biography",
         "Drama"
       ],
-      "imdbRating": "8.6",
-      "imdbVotes": "50K+",
-      "rottenTomatoes": null,
+      "imdbRating": "8.7",
+      "imdbVotes": "178,291",
+      "rottenTomatoes": "91%",
       "metascore": null,
       "rated": null,
       "director": "Vidhu Vinod Chopra",
@@ -978,6 +980,7 @@
       "status": "popular",
       "type": "Movie",
       "ott": "Netflix",
+      "ottUrl": "https://www.netflix.com/title/81734273",
       "runtime": 140,
       "genres": [
         "Action",
@@ -985,8 +988,8 @@
         "Thriller"
       ],
       "imdbRating": "8.3",
-      "imdbVotes": "45K+",
-      "rottenTomatoes": null,
+      "imdbVotes": "86,179",
+      "rottenTomatoes": "83%",
       "metascore": null,
       "rated": null,
       "director": "Nithilan Swaminathan",
@@ -1026,16 +1029,17 @@
       "status": "popular",
       "type": "Movie",
       "ott": "Netflix",
+      "ottUrl": "https://www.netflix.com/title/81733578",
       "runtime": 124,
       "genres": [
         "Comedy",
         "Drama"
       ],
       "imdbRating": "8.3",
-      "imdbVotes": "63K+",
-      "rottenTomatoes": null,
+      "imdbVotes": "62,455",
+      "rottenTomatoes": "100%",
       "metascore": null,
-      "rated": null,
+      "rated": "TV-14",
       "director": "Kiran Rao",
       "cast": [
         "Nitanshi Goel",
@@ -1075,7 +1079,7 @@
         "Courtroom"
       ],
       "imdbRating": "8.0",
-      "imdbVotes": null,
+      "imdbVotes": "31,446",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
@@ -1117,11 +1121,11 @@
         "Adventure",
         "Action"
       ],
-      "imdbRating": "8.5",
-      "imdbVotes": "720K+",
-      "rottenTomatoes": null,
-      "metascore": null,
-      "rated": null,
+      "imdbRating": "8.4",
+      "imdbVotes": "797,737",
+      "rottenTomatoes": "92%",
+      "metascore": "79",
+      "rated": "PG-13",
       "director": "",
       "cast": [],
       "language": "English",
@@ -1157,10 +1161,10 @@
         "Action"
       ],
       "imdbRating": "7.0",
-      "imdbVotes": "71K+",
-      "rottenTomatoes": null,
-      "metascore": null,
-      "rated": null,
+      "imdbVotes": "77,922",
+      "rottenTomatoes": "76%",
+      "metascore": "65",
+      "rated": "Not Rated",
       "director": "",
       "cast": [],
       "language": "Telugu",

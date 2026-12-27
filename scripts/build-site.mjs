@@ -25,7 +25,7 @@ const OMDB_CACHE_TTL_MS = 3 * 24 * 60 * 60 * 1000; // 3 days
 const STATUS_LABELS = {
   now_playing: "Now Streaming",
   upcoming: "Upcoming",
-  popular: "Trending",
+  popular: "Popular",
 };
 
 const OTT_BRANDS = SITE_CONFIG.ottBrands || {
@@ -234,65 +234,81 @@ async function enrichExistingMovies() {
   const raw = JSON.parse(await fs.readFile(MOVIES_JSON_PATH, "utf8"));
   const movies = Array.isArray(raw?.movies) ? raw.movies : [];
   const base = "https://api.themoviedb.org/3";
-  let skipped = 0;
-  let updated = 0;
+  const omdbCache = OMDB_API_KEY ? await loadOmdbCache() : {};
+  let tmdbSkipped = 0;
+  let tmdbUpdated = 0;
+  let omdbUpdated = 0;
 
   for (const movie of movies) {
-    // Already has a poster -> do not query TMDB again
-    if (movie.posterUrl) {
-      skipped++;
-      continue;
-    }
+    if (TMDB_API_KEY) {
+      if (movie.posterUrl) {
+        tmdbSkipped++;
+      } else {
+        const endpoint = movie.type === "Series" ? "tv" : "movie";
+        const year = getYear(movie.releaseDate);
+        const query = encodeURIComponent(movie.originalTitle || movie.title);
+        const yearParam = year ? (endpoint === "tv" ? `&first_air_date_year=${year}` : `&year=${year}`) : "";
+        const expectedLang = (movie.langCode || "").toLowerCase();
 
-    const endpoint = movie.type === "Series" ? "tv" : "movie";
-    const year = getYear(movie.releaseDate);
-    const query = encodeURIComponent(movie.originalTitle || movie.title);
-    const yearParam = year ? (endpoint === "tv" ? `&first_air_date_year=${year}` : `&year=${year}`) : "";
-    const expectedLang = (movie.langCode || "").toLowerCase();
+        const pickBestHit = (results) => {
+          if (!Array.isArray(results) || results.length === 0) return null;
+          if (expectedLang) {
+            const langMatch =
+              results.find((r) => r.original_language === expectedLang && r.poster_path) ||
+              results.find((r) => r.original_language === expectedLang);
+            if (langMatch) return langMatch;
+            if (["ml", "ta", "te", "hi", "kn"].includes(expectedLang)) return null;
+          }
+          return results.find((r) => r.poster_path) || results[0];
+        };
 
-    const pickBestHit = (results) => {
-      if (!Array.isArray(results) || results.length === 0) return null;
-      if (expectedLang) {
-        const langMatch =
-          results.find((r) => r.original_language === expectedLang && r.poster_path) ||
-          results.find((r) => r.original_language === expectedLang);
-        if (langMatch) return langMatch;
-        // Avoid grabbing an unrelated foreign/English poster for Indian regional titles
-        if (["ml", "ta", "te", "hi", "kn"].includes(expectedLang)) return null;
-      }
-      return results.find((r) => r.poster_path) || results[0];
-    };
-
-    try {
-      let search = await fetchJson(
-        `${base}/search/${endpoint}?api_key=${encodeURIComponent(TMDB_API_KEY)}&query=${query}${yearParam}&language=en-US`
-      );
-      let hit = pickBestHit(search.results);
-
-      // Retry without year filter if exact year didn't match (e.g. OTT date in 2026 vs theatrical)
-      if (!hit && yearParam) {
-        search = await fetchJson(
-          `${base}/search/${endpoint}?api_key=${encodeURIComponent(TMDB_API_KEY)}&query=${query}&language=en-US`
-        );
-        hit = pickBestHit(search.results);
-      }
-
-      if (hit) {
-        if (hit.poster_path) movie.posterUrl = `https://image.tmdb.org/t/p/w500${hit.poster_path}`;
-        if (hit.backdrop_path && !movie.backdropUrl) {
-          movie.backdropUrl = `https://image.tmdb.org/t/p/w1280${hit.backdrop_path}`;
-        }
-        if (!movie.imdbId) {
-          const ext = await fetchJson(
-            `${base}/${endpoint}/${hit.id}/external_ids?api_key=${encodeURIComponent(TMDB_API_KEY)}`
+        try {
+          let search = await fetchJson(
+            `${base}/search/${endpoint}?api_key=${encodeURIComponent(TMDB_API_KEY)}&query=${query}${yearParam}&language=en-US`
           );
-          if (ext?.imdb_id) movie.imdbId = ext.imdb_id;
+          let hit = pickBestHit(search.results);
+
+          if (!hit && yearParam) {
+            search = await fetchJson(
+              `${base}/search/${endpoint}?api_key=${encodeURIComponent(TMDB_API_KEY)}&query=${query}&language=en-US`
+            );
+            hit = pickBestHit(search.results);
+          }
+
+          if (hit) {
+            if (hit.poster_path) movie.posterUrl = `https://image.tmdb.org/t/p/w500${hit.poster_path}`;
+            if (hit.backdrop_path && !movie.backdropUrl) {
+              movie.backdropUrl = `https://image.tmdb.org/t/p/w1280${hit.backdrop_path}`;
+            }
+            if (!movie.imdbId) {
+              const ext = await fetchJson(
+                `${base}/${endpoint}/${hit.id}/external_ids?api_key=${encodeURIComponent(TMDB_API_KEY)}`
+              );
+              if (ext?.imdb_id) movie.imdbId = ext.imdb_id;
+            }
+            tmdbUpdated++;
+          }
+        } catch (err) {
+          console.warn(`TMDB poster lookup skipped for "${movie.title}": ${err.message}`);
         }
-        updated++;
       }
-    } catch (err) {
-      console.warn(`TMDB poster lookup skipped for "${movie.title}": ${err.message}`);
     }
+
+    if (OMDB_API_KEY && movie.imdbId) {
+      const omdb = await fetchOmdbData(movie.imdbId, omdbCache);
+      if (omdb) {
+        if (omdb.imdbRating) movie.imdbRating = omdb.imdbRating;
+        if (omdb.imdbVotes) movie.imdbVotes = omdb.imdbVotes;
+        if (omdb.rottenTomatoes) movie.rottenTomatoes = omdb.rottenTomatoes;
+        if (omdb.metascore) movie.metascore = omdb.metascore;
+        if (omdb.rated) movie.rated = omdb.rated;
+        omdbUpdated++;
+      }
+    }
+  }
+
+  if (OMDB_API_KEY) {
+    await saveOmdbCache(omdbCache);
   }
 
   const dataset = {
@@ -302,7 +318,8 @@ async function enrichExistingMovies() {
     movies,
   };
   await fs.writeFile(MOVIES_JSON_PATH, `${JSON.stringify(dataset, null, 2)}\n`, "utf8");
-  console.log(`TMDB enrich: skipped ${skipped} titles (already have posters), updated ${updated} titles.`);
+  if (TMDB_API_KEY) console.log(`TMDB enrich: skipped ${tmdbSkipped} (already have posters), updated ${tmdbUpdated}.`);
+  if (OMDB_API_KEY) console.log(`OMDb enrich: updated ${omdbUpdated} titles (cached in data/omdb-cache.json for 3 days).`);
   return dataset;
 }
 
@@ -488,15 +505,15 @@ async function fetchLiveTitles() {
 }
 
 async function loadDataset() {
-  if (TMDB_API_KEY) {
-    if (process.env.DISCOVER === "true") {
+  if (TMDB_API_KEY || OMDB_API_KEY) {
+    if (TMDB_API_KEY && process.env.DISCOVER === "true") {
       return fetchLiveTitles();
     }
     try {
       await fs.access(MOVIES_JSON_PATH);
       return enrichExistingMovies();
     } catch {
-      return fetchLiveTitles();
+      if (TMDB_API_KEY) return fetchLiveTitles();
     }
   }
 
@@ -553,13 +570,36 @@ const OTT_LOGO_FILES = {
   JioHotstar: "jiohotstar.png",
 };
 
-function renderOttLogoOnly(ott, prefix = "./") {
+function getOttWatchUrl(movie) {
+  const direct = safeUrl(movie.ottUrl);
+  if (direct) return direct;
+  const q = encodeURIComponent(movie.title || "");
+  switch (movie.ott) {
+    case "Netflix":
+      return `https://www.netflix.com/search?q=${q}`;
+    case "Prime Video":
+      return `https://www.primevideo.com/search/ref=atv_nb_sr?phrase=${q}`;
+    case "JioHotstar":
+      return `https://www.hotstar.com/in/explore?search_query=${q}`;
+    case "SonyLIV":
+      return `https://www.sonyliv.com/search?q=${q}`;
+    case "ZEE5":
+      return `https://www.zee5.com/search?q=${q}`;
+    default:
+      return "";
+  }
+}
+
+function renderOttLogoOnly(movie, prefix = "./") {
+  const ott = movie?.ott;
   if (!ott) return "";
   const logoFile = OTT_LOGO_FILES[ott];
-  if (logoFile) {
-    return `<img class="ott-logo-img" src="${prefix}assets/ott/${escapeHtml(logoFile)}" alt="${escapeHtml(ott)}" loading="lazy" decoding="async" />`;
-  }
-  return escapeHtml(ott);
+  const inner = logoFile
+    ? `<img class="ott-logo-img" src="${prefix}assets/ott/${escapeHtml(logoFile)}" alt="${escapeHtml(ott)}" loading="lazy" decoding="async" />`
+    : escapeHtml(ott);
+  const watchUrl = getOttWatchUrl(movie);
+  if (!watchUrl) return inner;
+  return `<a class="ott-watch-link" href="${escapeHtml(watchUrl)}" target="_blank" rel="noopener noreferrer" title="Watch ${escapeHtml(movie.title)} on ${escapeHtml(ott)}">${inner}<span class="ott-watch-arrow" aria-hidden="true">↗</span></a>`;
 }
 
 function renderOttBadge(ott, prefix = "./") {
@@ -860,8 +900,8 @@ function renderMoviePage(movie, dataset) {
     .map((m) => ({
       movie: m,
       score:
-        (m.genres || []).filter((g) => movieGenres.has(g)).length * 2 +
-        (m.ott && m.ott === movie.ott ? 2 : 0) +
+        (m.genres || []).filter((g) => movieGenres.has(g)).length * 4 +
+        (m.ott && m.ott === movie.ott ? 1 : 0) +
         (m.langCode && m.langCode === movie.langCode ? 1 : 0),
     }))
     .sort((a, b) => b.score - a.score)
@@ -993,7 +1033,7 @@ function renderMoviePage(movie, dataset) {
               <dt>OTT Release Date</dt>
               <dd>${escapeHtml(formatDate(movie.releaseDate))}</dd>
             </div>
-            ${movie.ott ? `<div><dt>Where to Stream</dt><dd>${renderOttLogoOnly(movie.ott, "../")}</dd></div>` : ""}
+            ${movie.ott ? `<div><dt>Where to Stream</dt><dd>${renderOttLogoOnly(movie, "../")}</dd></div>` : ""}
             ${(Array.isArray(movie.languages) && movie.languages.length ? movie.languages.join(", ") : movie.language) ? `<div><dt>Languages</dt><dd>${escapeHtml(Array.isArray(movie.languages) && movie.languages.length ? movie.languages.join(", ") : movie.language)}</dd></div>` : ""}
             ${movie.director ? `<div><dt>${typeLabel === "Series" ? "Creator / Director" : "Director"}</dt><dd>${escapeHtml(movie.director)}</dd></div>` : ""}
             ${movie.cast?.length ? `<div><dt>Top Cast</dt><dd>${escapeHtml(movie.cast.join(", "))}</dd></div>` : ""}

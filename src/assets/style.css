@@ -543,19 +543,38 @@ code {
 }
 
 .ott-logo-img {
-  height: 22px;
+  height: 28px;
   width: auto;
   display: block;
   object-fit: contain;
 }
 
 .detail-badges .ott-logo-img {
-  height: 28px;
+  height: 34px;
 }
 
 .detail-facts dd .ott-logo-img {
-  height: 26px;
+  height: 36px;
+}
+
+.ott-watch-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   margin-top: 0.25rem;
+  padding: 0.2rem 0.4rem 0.2rem 0;
+  border-radius: 8px;
+  transition: transform 0.14s ease, opacity 0.14s ease;
+}
+
+.ott-watch-link:hover {
+  transform: translateY(-1px);
+  opacity: 0.9;
+}
+
+.ott-watch-arrow {
+  font-size: 0.85rem;
+  color: var(--text-muted);
 }
 
 .ott-badge {
@@ -1234,11 +1253,11 @@ code {
   }
 
   .ott-streaming-label {
-    font-size: 0.68rem;
+    font-size: 0.72rem;
   }
 
   .ott-logo-img {
-    height: 19px;
+    height: 25px;
   }
 
   .detail-layout {
