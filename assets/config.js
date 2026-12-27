@@ -30,13 +30,13 @@ export const SITE_CONFIG = {
   // Set enabled: true and paste your Firebase Web App config to track page views
   // and custom events (title clicks, filter usage).
   firebase: {
-    enabled: false,
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    storageBucket: "",
-    messagingSenderId: "",
-    appId: "",
-    measurementId: "",
+    enabled: true,
+    apiKey: "AIzaSyCNlXRcuY4ok8B_lL1vJE203YM0wMJi8iI",
+    authDomain: "ottscore001.firebaseapp.com",
+    projectId: "ottscore001",
+    storageBucket: "ottscore001.firebasestorage.app",
+    messagingSenderId: "963097166888",
+    appId: "1:963097166888:web:3200cfe1f1eff711f7611d",
+    measurementId: "G-DEN3CN4676",
   },
 };
