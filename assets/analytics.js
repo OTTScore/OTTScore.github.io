@@ -71,6 +71,11 @@ document.addEventListener("click", (event) => {
 
   const movieEl = event.target.closest("[data-movie-title]");
   if (movieEl) {
+    try {
+      sessionStorage.setItem("ottscore_scroll_y", String(window.scrollY || 0));
+    } catch {
+      // Ignore storage errors
+    }
     trackEvent("movie_card_click", {
       movie_title: movieEl.dataset.movieTitle || "",
       imdb_id: movieEl.dataset.imdbId || "",

@@ -1,0 +1,1711 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OTTScore: Movies and Web Series Ratings</title>
+  <meta name="description" content="Latest Indian &amp; global movies and web series with IMDb ratings and where to stream." />
+  <link rel="canonical" href="https://ottscore.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="OTTScore" />
+  <meta property="og:title" content="OTTScore: Movies and Web Series Ratings" />
+  <meta property="og:description" content="Latest Indian &amp; global movies and web series with IMDb ratings and where to stream." />
+  <meta property="og:url" content="https://ottscore.github.io/" />
+  <meta property="og:image" content="https://image.tmdb.org/t/p/w1280/79U66ITUw5N0mbJ6v7s1BntJsv5.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OTTScore: Movies and Web Series Ratings" />
+  <meta name="twitter:description" content="Latest Indian &amp; global movies and web series with IMDb ratings and where to stream." />
+  <meta name="theme-color" content="#0d0f14" />
+  <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
+  <link rel="apple-touch-icon" href="./assets/logo.jpg" />
+  <link rel="stylesheet" href="./assets/style.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"OTTScore — Latest OTT & Movie IMDb Ratings","numberOfItems":37,"itemListElement":[{"@type":"ListItem","position":1,"name":"Hail Mary","url":"https://ottscore.github.io/movies/hail-mary-2026.html"},{"@type":"ListItem","position":2,"name":"O.M: Operation Mole","url":"https://ottscore.github.io/movies/om-operation-mole-2026.html"},{"@type":"ListItem","position":3,"name":"Chor Nikal Ke Bhaga 2","url":"https://ottscore.github.io/movies/chor-nikal-ke-bhaga-2-2026.html"},{"@type":"ListItem","position":4,"name":"Udta Teer","url":"https://ottscore.github.io/movies/udta-teer-2026.html"},{"@type":"ListItem","position":5,"name":"Prahaar: The Untold Story of Ujjwal Nikam","url":"https://ottscore.github.io/movies/prahaar-the-nikam-story-2026.html"},{"@type":"ListItem","position":6,"name":"John Doe","url":"https://ottscore.github.io/movies/john-doe-2026.html"},{"@type":"ListItem","position":7,"name":"Scene","url":"https://ottscore.github.io/movies/scene-2026.html"},{"@type":"ListItem","position":8,"name":"Proxies","url":"https://ottscore.github.io/movies/proxies-2026.html"},{"@type":"ListItem","position":9,"name":"Bouma","url":"https://ottscore.github.io/movies/bouma-2026.html"},{"@type":"ListItem","position":10,"name":"ENE Repeat","url":"https://ottscore.github.io/movies/ene-repeat-2026.html"},{"@type":"ListItem","position":11,"name":"Chiranjeevi's Megaverse","url":"https://ottscore.github.io/movies/chiranjeevis-megaverse-2026.html"},{"@type":"ListItem","position":12,"name":"O Saathi Re: The Shape of Desire","url":"https://ottscore.github.io/movies/o-saathi-re-2026.html"},{"@type":"ListItem","position":13,"name":"The Great Indian Kapil Show: Season 5","url":"https://ottscore.github.io/movies/the-great-indian-kapil-show-s5-2026.html"},{"@type":"ListItem","position":14,"name":"Unaccustomed Earth","url":"https://ottscore.github.io/movies/unaccustomed-earth-2026.html"},{"@type":"ListItem","position":15,"name":"Akka: The Protectors","url":"https://ottscore.github.io/movies/akka-the-protectors-2026.html"},{"@type":"ListItem","position":16,"name":"Chaalchitra: The Sacred Frame","url":"https://ottscore.github.io/movies/chaalchitra-the-sacred-frame-2026.html"},{"@type":"ListItem","position":17,"name":"Trinity","url":"https://ottscore.github.io/movies/trinity-2026.html"},{"@type":"ListItem","position":18,"name":"Roadies Rebirth: Season 21","url":"https://ottscore.github.io/movies/roadies-rebirth-s21-2026.html"},{"@type":"ListItem","position":19,"name":"Manjummel Boys","url":"https://ottscore.github.io/movies/manjummel-boys-2024.html"},{"@type":"ListItem","position":20,"name":"Panchayat","url":"https://ottscore.github.io/movies/panchayat-2020.html"}]}</script>
+</head>
+<body>
+  
+  <main class="container">
+    
+    
+    <section class="hero">
+      <div class="hero-brand-row">
+        <img class="hero-logo" src="./assets/logo.jpg" alt="OTTScore" width="72" height="72" />
+        <h1>OTTScore: Movies and Web Series Ratings</h1>
+      </div>
+    </section>
+
+    <div class="toolbar toolbar-sticky" id="movies">
+      <div class="toolbar-main-row">
+        <label class="sr-only" for="movie-search">Search movies or web series</label>
+        <input
+          id="movie-search"
+          class="search-input"
+          type="search"
+          placeholder="Search movies, series, OTT…"
+          autocomplete="off"
+        />
+        <button
+          type="button"
+          id="mobile-filter-toggle"
+          class="filter-toggle-btn"
+          aria-expanded="true"
+          aria-controls="filter-selects"
+        >
+          Filters
+        </button>
+      </div>
+
+      <div class="select-group open" id="filter-selects">
+        <label class="sr-only" for="ott-filter">Filter by OTT platform</label>
+        <select id="ott-filter" class="select-control">
+          <option value="all">All OTTs</option>
+          <option value="JioHotstar">JioHotstar</option><option value="Netflix">Netflix</option><option value="Prime Video">Prime Video</option><option value="SonyLIV">SonyLIV</option><option value="ZEE5">ZEE5</option>
+        </select>
+
+        <label class="sr-only" for="rating-filter">Minimum IMDb rating</label>
+        <select id="rating-filter" class="select-control">
+          <option value="0">All Ratings</option>
+          <option value="6">6.0+ IMDb</option>
+          <option value="7">7.0+ IMDb</option>
+          <option value="8">8.0+ IMDb</option>
+        </select>
+
+        <label class="sr-only" for="lang-filter">Filter by language</label>
+        <select id="lang-filter" class="select-control">
+          <option value="all">All Langs</option>
+          <option value="BN">Bangla</option><option value="EN">English</option><option value="ES">Spanish</option><option value="HI">Hindi</option><option value="KN">Kannada</option><option value="ML">Malayalam</option><option value="MR">Marathi</option><option value="TA">Tamil</option><option value="TE">Telugu</option>
+        </select>
+
+        <label class="sr-only" for="type-filter">Filter by type</label>
+        <select id="type-filter" class="select-control">
+          <option value="all">All Types</option>
+          <option value="Movie">Movies</option>
+          <option value="Series">Series</option>
+        </select>
+
+        <label class="sr-only" for="sort-select">Sort titles</label>
+        <select id="sort-select" class="select-control">
+          <option value="newest" selected>Newest</option>
+          <option value="rating">Top Rated</option>
+          <option value="votes">Most Votes</option>
+          <option value="title">Title A–Z</option>
+        </select>
+      </div>
+    </div>
+    <div class="results-row">
+      <p class="results-count" id="results-count">Showing 37 titles</p>
+      <button type="button" class="reset-link" id="reset-filters" hidden>Reset filters</button>
+    </div>
+
+    <section class="movie-grid" id="movie-grid" aria-label="Movies and web series">
+      
+        <article
+          class="movie-card"
+          data-title="Hail Mary"
+          data-search="hail mary hail mary netflix movie malayalam hindi tamil telugu kannada ml hi ta te kn vishnu revikumar crime drama mystery kunchacko boban anu sithara suraj venjaramoodu suhasini maniratnam vinay forrt"
+          data-status="now_playing"
+          data-ott="Netflix"
+          data-langs="ML|HI|TA|TE|KN"
+          data-type="Movie"
+          data-genres="Crime|Drama|Mystery"
+          data-rating="7.4"
+          data-date="2026-12-24"
+          data-votes="2194"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/hail-mary-2026.html"
+            data-movie-title="Hail Mary"
+            data-imdb-id="tt44090225"
+            data-movie-status="now_playing"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/3AwDx1ltLo7ueIe625XyfBeVuu1.jpg" alt="Hail Mary poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-now_playing">Now Streaming</span>
+                <span class="rating-pill rating-mid" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 7.4</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Hail Mary</h3>
+              <p class="movie-meta">
+                <span>2026</span>
+                <span>·</span>
+                <span>Movie</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/netflix.png" alt="Netflix" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="O.M: Operation Mole"
+          data-search="o.m: operation mole o.m: operation mole netflix movie tamil hindi telugu malayalam kannada ta hi te ml kn rajkumar periasamy action crime thriller dhanush mammootty sai pallavi sreeleela naseeruddin shah"
+          data-status="now_playing"
+          data-ott="Netflix"
+          data-langs="TA|HI|TE|ML|KN"
+          data-type="Movie"
+          data-genres="Action|Crime|Thriller"
+          data-rating="7.8"
+          data-date="2026-12-18"
+          data-votes="16996"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/om-operation-mole-2026.html"
+            data-movie-title="O.M: Operation Mole"
+            data-imdb-id="tt34515768"
+            data-movie-status="now_playing"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/gWWedXJXLrEaKCTrC4nMPPumDSb.jpg" alt="O.M: Operation Mole poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-now_playing">Now Streaming</span>
+                <span class="rating-pill rating-high" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 7.8</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">O.M: Operation Mole</h3>
+              <p class="movie-meta">
+                <span>2026</span>
+                <span>·</span>
+                <span>Movie</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/netflix.png" alt="Netflix" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Chor Nikal Ke Bhaga 2"
+          data-search="chor nikal ke bhaga 2 chor nikal ke bhaga 2 netflix movie hindi tamil telugu english hi ta te en ajay singh heist crime thriller yami gautam dhar sunny kaushal sharad kelkar shreyaa chaudhry"
+          data-status="now_playing"
+          data-ott="Netflix"
+          data-langs="HI|TA|TE|EN"
+          data-type="Movie"
+          data-genres="Heist|Crime|Thriller"
+          data-rating="7.4"
+          data-date="2026-12-17"
+          data-votes="6241"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/chor-nikal-ke-bhaga-2-2026.html"
+            data-movie-title="Chor Nikal Ke Bhaga 2"
+            data-imdb-id="tt38354266"
+            data-movie-status="now_playing"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/9SmqfBuxlnybVeeV0IziY4N2rCv.jpg" alt="Chor Nikal Ke Bhaga 2 poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-now_playing">Now Streaming</span>
+                <span class="rating-pill rating-mid" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 7.4</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Chor Nikal Ke Bhaga 2</h3>
+              <p class="movie-meta">
+                <span>2026</span>
+                <span>·</span>
+                <span>Movie</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/netflix.png" alt="Netflix" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Udta Teer"
+          data-search="udta teer udta teer netflix movie hindi hi  action comedy ayushmann khurrana sara ali khan"
+          data-status="now_playing"
+          data-ott="Netflix"
+          data-langs="HI"
+          data-type="Movie"
+          data-genres="Action|Comedy"
+          data-rating="6.5"
+          data-date="2026-12-18"
+          data-votes="4574"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/udta-teer-2026.html"
+            data-movie-title="Udta Teer"
+            data-imdb-id="tt31806773"
+            data-movie-status="now_playing"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/tvICKypVlW7Iio4KVs7NousbSKi.jpg" alt="Udta Teer poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-now_playing">Now Streaming</span>
+                <span class="rating-pill rating-mid" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 6.5</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Udta Teer</h3>
+              <p class="movie-meta">
+                <span>2026</span>
+                <span>·</span>
+                <span>Movie</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/netflix.png" alt="Netflix" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Prahaar: The Untold Story of Ujjwal Nikam"
+          data-search="prahaar: the untold story of ujjwal nikam prahaar netflix movie hindi hi avinash arun biography drama rajkummar rao wamiqa gabbi jaideep ahlawat lalit prabhakar"
+          data-status="now_playing"
+          data-ott="Netflix"
+          data-langs="HI"
+          data-type="Movie"
+          data-genres="Biography|Drama"
+          data-rating="7.7"
+          data-date="2026-12-11"
+          data-votes="6177"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/prahaar-the-nikam-story-2026.html"
+            data-movie-title="Prahaar: The Untold Story of Ujjwal Nikam"
+            data-imdb-id="tt28773062"
+            data-movie-status="now_playing"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/xDmIlymL7XAmWQGlhppFlYhYGD8.jpg" alt="Prahaar: The Untold Story of Ujjwal Nikam poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-now_playing">Now Streaming</span>
+                <span class="rating-pill rating-high" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 7.7</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Prahaar: The Untold Story of Ujjwal Nikam</h3>
+              <p class="movie-meta">
+                <span>2026</span>
+                <span>·</span>
+                <span>Movie</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/netflix.png" alt="Netflix" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="John Doe"
+          data-search="john doe john doe netflix movie tamil hindi telugu kannada malayalam ta hi te kn ml  crime thriller arjun das sanchana natarajan srishti singh zaara vineet"
+          data-status="now_playing"
+          data-ott="Netflix"
+          data-langs="TA|HI|TE|KN|ML"
+          data-type="Movie"
+          data-genres="Crime|Thriller"
+          data-rating="6.8"
+          data-date="2026-12-11"
+          data-votes="4100"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/john-doe-2026.html"
+            data-movie-title="John Doe"
+            data-imdb-id="tt49855692"
+            data-movie-status="now_playing"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/hitsDI6jkuuJRdbC8KZPHeGaqb9.jpg" alt="John Doe poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-now_playing">Now Streaming</span>
+                <span class="rating-pill rating-mid" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 6.8</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">John Doe</h3>
+              <p class="movie-meta">
+                <span>2026</span>
+                <span>·</span>
+                <span>Movie</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/netflix.png" alt="Netflix" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Scene"
+          data-search="scene scene netflix movie tamil hindi telugu malayalam kannada ta hi te ml kn  action comedy thriller suriya nazriya nazim naslen tovino thomas"
+          data-status="now_playing"
+          data-ott="Netflix"
+          data-langs="TA|HI|TE|ML|KN"
+          data-type="Movie"
+          data-genres="Action|Comedy|Thriller"
+          data-rating="7.7"
+          data-date="2026-12-04"
+          data-votes="13032"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/scene-2026.html"
+            data-movie-title="Scene"
+            data-imdb-id="tt38192494"
+            data-movie-status="now_playing"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/kfc4w3OX8QsFm8f9MPUdmGheNl3.jpg" alt="Scene poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-now_playing">Now Streaming</span>
+                <span class="rating-pill rating-high" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 7.7</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Scene</h3>
+              <p class="movie-meta">
+                <span>2026</span>
+                <span>·</span>
+                <span>Movie</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/netflix.png" alt="Netflix" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Proxies"
+          data-search="proxies proxies netflix movie spanish hindi english es hi en  crime mystery thriller eduard fernández mario casas blanca suárez nicolás francella"
+          data-status="now_playing"
+          data-ott="Netflix"
+          data-langs="ES|HI|EN"
+          data-type="Movie"
+          data-genres="Crime|Mystery|Thriller"
+          data-rating="7.5"
+          data-date="2026-12-11"
+          data-votes="27480"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/proxies-2026.html"
+            data-movie-title="Proxies"
+            data-imdb-id="tt38973703"
+            data-movie-status="now_playing"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/3WZXLIvgxsz2S9DcGEgsg4mYa5l.jpg" alt="Proxies poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-now_playing">Now Streaming</span>
+                <span class="rating-pill rating-high" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 7.5</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Proxies</h3>
+              <p class="movie-meta">
+                <span>2026</span>
+                <span>·</span>
+                <span>Movie</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/netflix.png" alt="Netflix" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Bouma"
+          data-search="bouma bouma netflix movie malayalam ml  horror mystery thriller dileesh pothan sagar surya vineeth aditi balan lenaa"
+          data-status="now_playing"
+          data-ott="Netflix"
+          data-langs="ML"
+          data-type="Movie"
+          data-genres="Horror|Mystery|Thriller"
+          data-rating="6.8"
+          data-date="2026-12-10"
+          data-votes="2628"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/bouma-2026.html"
+            data-movie-title="Bouma"
+            data-imdb-id="tt44878818"
+            data-movie-status="now_playing"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/l526Yk6NJeEhxSx9dmRMPOwt3tT.jpg" alt="Bouma poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-now_playing">Now Streaming</span>
+                <span class="rating-pill rating-mid" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 6.8</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Bouma</h3>
+              <p class="movie-meta">
+                <span>2026</span>
+                <span>·</span>
+                <span>Movie</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/netflix.png" alt="Netflix" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="ENE Repeat"
+          data-search="ene repeat ene repeat netflix movie telugu te  comedy drama vishwak sen srinath maganti abhinav gomatam venkatesh kakumanu"
+          data-status="now_playing"
+          data-ott="Netflix"
+          data-langs="TE"
+          data-type="Movie"
+          data-genres="Comedy|Drama"
+          data-rating="6.6"
+          data-date="2026-12-17"
+          data-votes="2580"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/ene-repeat-2026.html"
+            data-movie-title="ENE Repeat"
+            data-imdb-id="tt37501891"
+            data-movie-status="now_playing"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/qMBlRfQNusaUhhBAIcHmforVTW5.jpg" alt="ENE Repeat poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-now_playing">Now Streaming</span>
+                <span class="rating-pill rating-mid" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 6.6</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">ENE Repeat</h3>
+              <p class="movie-meta">
+                <span>2026</span>
+                <span>·</span>
+                <span>Movie</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/netflix.png" alt="Netflix" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Chiranjeevi&#39;s Megaverse"
+          data-search="chiranjeevi&#39;s megaverse chiranjeevi&#39;s megaverse netflix series telugu te  talk show entertainment chiranjeevi"
+          data-status="now_playing"
+          data-ott="Netflix"
+          data-langs="TE"
+          data-type="Series"
+          data-genres="Talk Show|Entertainment"
+          data-rating="6.9"
+          data-date="2026-12-18"
+          data-votes="106"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/chiranjeevis-megaverse-2026.html"
+            data-movie-title="Chiranjeevi&#39;s Megaverse"
+            data-imdb-id="tt50276390"
+            data-movie-status="now_playing"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/67MbrgXNABnxDLjlUnhuwZZ6sUJ.jpg" alt="Chiranjeevi&#39;s Megaverse poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-now_playing">Now Streaming</span>
+                <span class="rating-pill rating-mid" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 6.9</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Chiranjeevi&#39;s Megaverse</h3>
+              <p class="movie-meta">
+                <span>2026</span>
+                <span>·</span>
+                <span>Series</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/netflix.png" alt="Netflix" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="O Saathi Re: The Shape of Desire"
+          data-search="o saathi re: the shape of desire o saathi re netflix series hindi hi arif ali romance drama avinash tiwary aditi rao hydari arjun rampal ahsaas channa"
+          data-status="now_playing"
+          data-ott="Netflix"
+          data-langs="HI"
+          data-type="Series"
+          data-genres="Romance|Drama"
+          data-rating="4.3"
+          data-date="2026-12-04"
+          data-votes="1210"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/o-saathi-re-2026.html"
+            data-movie-title="O Saathi Re: The Shape of Desire"
+            data-imdb-id="tt35933285"
+            data-movie-status="now_playing"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/q78xp8RCNfotnRUWPCG4PcJ7Onl.jpg" alt="O Saathi Re: The Shape of Desire poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-now_playing">Now Streaming</span>
+                <span class="rating-pill rating-low" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 4.3</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">O Saathi Re: The Shape of Desire</h3>
+              <p class="movie-meta">
+                <span>2026</span>
+                <span>·</span>
+                <span>Series</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/netflix.png" alt="Netflix" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="The Great Indian Kapil Show: Season 5"
+          data-search="the great indian kapil show: season 5 the great indian kapil show netflix series hindi hi  comedy talk show kapil sharma sunil grover krushna abhishek kiku sharda archana puran singh navjot singh sidhu"
+          data-status="popular"
+          data-ott="Netflix"
+          data-langs="HI"
+          data-type="Series"
+          data-genres="Comedy|Talk Show"
+          data-rating="6.5"
+          data-date="2026-09-26"
+          data-votes="36264"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/the-great-indian-kapil-show-s5-2026.html"
+            data-movie-title="The Great Indian Kapil Show: Season 5"
+            data-imdb-id="tt30003786"
+            data-movie-status="popular"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/3KMCmGDlYLlJ8zGOhCs6f3FZcnj.jpg" alt="The Great Indian Kapil Show: Season 5 poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-popular">Popular</span>
+                <span class="rating-pill rating-mid" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 6.5</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">The Great Indian Kapil Show: Season 5</h3>
+              <p class="movie-meta">
+                <span>2026</span>
+                <span>·</span>
+                <span>Series</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/netflix.png" alt="Netflix" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Unaccustomed Earth"
+          data-search="unaccustomed earth unaccustomed earth netflix series english en  drama freida pinto siddharth sarayu blue indraneil sengupta justin bartha"
+          data-status="now_playing"
+          data-ott="Netflix"
+          data-langs="EN"
+          data-type="Series"
+          data-genres="Drama"
+          data-rating="6.1"
+          data-date="2026-12-17"
+          data-votes="523"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/unaccustomed-earth-2026.html"
+            data-movie-title="Unaccustomed Earth"
+            data-imdb-id="tt36634761"
+            data-movie-status="now_playing"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/1XV6J5bX6u9AW0HdFKnxUOnsRob.jpg" alt="Unaccustomed Earth poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-now_playing">Now Streaming</span>
+                <span class="rating-pill rating-mid" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 6.1</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Unaccustomed Earth</h3>
+              <p class="movie-meta">
+                <span>2026</span>
+                <span>·</span>
+                <span>Series</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/netflix.png" alt="Netflix" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Akka: The Protectors"
+          data-search="akka: the protectors akka netflix series hindi hi dharmaraj shetty crime thriller keerthy suresh radhika apte tanvi azmi vishak nair"
+          data-status="popular"
+          data-ott="Netflix"
+          data-langs="HI"
+          data-type="Series"
+          data-genres="Crime|Thriller"
+          data-rating="5.2"
+          data-date="2026-10-30"
+          data-votes="1220"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/akka-the-protectors-2026.html"
+            data-movie-title="Akka: The Protectors"
+            data-imdb-id="tt29625288"
+            data-movie-status="popular"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/tdnHaR0vlKMQbjmaCs2V3LDmzSd.jpg" alt="Akka: The Protectors poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-popular">Popular</span>
+                <span class="rating-pill rating-low" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 5.2</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Akka: The Protectors</h3>
+              <p class="movie-meta">
+                <span>2026</span>
+                <span>·</span>
+                <span>Series</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/netflix.png" alt="Netflix" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Chaalchitra: The Sacred Frame"
+          data-search="chaalchitra: the sacred frame chaalchitra: the sacred frame netflix series hindi hi  crime drama mystery thriller"
+          data-status="now_playing"
+          data-ott="Netflix"
+          data-langs="HI"
+          data-type="Series"
+          data-genres="Crime|Drama|Mystery|Thriller"
+          data-rating="6.2"
+          data-date="2026-12-04"
+          data-votes="1481"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/chaalchitra-the-sacred-frame-2026.html"
+            data-movie-title="Chaalchitra: The Sacred Frame"
+            data-imdb-id="tt51129935"
+            data-movie-status="now_playing"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/8InzascY5JnUKayBUbi3lhaCFmh.jpg" alt="Chaalchitra: The Sacred Frame poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-now_playing">Now Streaming</span>
+                <span class="rating-pill rating-mid" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 6.2</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Chaalchitra: The Sacred Frame</h3>
+              <p class="movie-meta">
+                <span>2026</span>
+                <span>·</span>
+                <span>Series</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/netflix.png" alt="Netflix" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Trinity"
+          data-search="trinity trinity netflix series english en  action drama thriller"
+          data-status="now_playing"
+          data-ott="Netflix"
+          data-langs="EN"
+          data-type="Series"
+          data-genres="Action|Drama|Thriller"
+          data-rating="5.1"
+          data-date="2026-12-01"
+          data-votes="10346"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/trinity-2026.html"
+            data-movie-title="Trinity"
+            data-imdb-id="tt37433759"
+            data-movie-status="now_playing"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/d5n8wccPZ9UVr4Qx8SpYvXCER4R.jpg" alt="Trinity poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-now_playing">Now Streaming</span>
+                <span class="rating-pill rating-low" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 5.1</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Trinity</h3>
+              <p class="movie-meta">
+                <span>2026</span>
+                <span>·</span>
+                <span>Series</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/netflix.png" alt="Netflix" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Roadies Rebirth: Season 21"
+          data-search="roadies rebirth: season 21 roadies rebirth netflix series hindi hi  reality adventure rannvijay singha prince narula neha dhupia nikhil chinapa abhishek malhan baseer ali bani j"
+          data-status="popular"
+          data-ott="Netflix"
+          data-langs="HI"
+          data-type="Series"
+          data-genres="Reality|Adventure"
+          data-rating="0"
+          data-date="2026-10-16"
+          data-votes="0"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/roadies-rebirth-s21-2026.html"
+            data-movie-title="Roadies Rebirth: Season 21"
+            data-imdb-id=""
+            data-movie-status="popular"
+          >
+            <div class="poster-wrap">
+              
+    <div class="poster-fallback " style="--poster-hue: 18;" aria-hidden="true">
+      <span class="poster-fallback-genre">Reality</span>
+      <span class="poster-fallback-title">Roadies Rebirth: Season 21</span>
+      <span class="poster-fallback-year">2026</span>
+    </div>
+  
+              <div class="poster-top-row">
+                <span class="status-badge status-popular">Popular</span>
+                <span class="rating-pill rating-unrated">NR</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Roadies Rebirth: Season 21</h3>
+              <p class="movie-meta">
+                <span>2026</span>
+                <span>·</span>
+                <span>Series</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/netflix.png" alt="Netflix" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Manjummel Boys"
+          data-search="manjummel boys manjummel boys jiohotstar movie malayalam hindi tamil telugu kannada ml hi ta te kn chidambaram survival thriller drama soubin shahir sreenath bhasi deepak parambol balu varghese ganapathi s. poduval"
+          data-status="popular"
+          data-ott="JioHotstar"
+          data-langs="ML|HI|TA|TE|KN"
+          data-type="Movie"
+          data-genres="Survival|Thriller|Drama"
+          data-rating="8.2"
+          data-date="2024-05-05"
+          data-votes="35320"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/manjummel-boys-2024.html"
+            data-movie-title="Manjummel Boys"
+            data-imdb-id="tt26458038"
+            data-movie-status="popular"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/bswrtewwthpsh6nABiqKevU4UBI.jpg" alt="Manjummel Boys poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-popular">Popular</span>
+                <span class="rating-pill rating-high" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 8.2</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Manjummel Boys</h3>
+              <p class="movie-meta">
+                <span>2024</span>
+                <span>·</span>
+                <span>Movie</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/jiohotstar.png" alt="JioHotstar" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Panchayat"
+          data-search="panchayat panchayat prime video series hindi hi the viral fever (tvf) comedy drama jitendra kumar raghubir yadav neena gupta faisal malik chandan roy sanvikaa"
+          data-status="now_playing"
+          data-ott="Prime Video"
+          data-langs="HI"
+          data-type="Series"
+          data-genres="Comedy|Drama"
+          data-rating="9.0"
+          data-date="2026-12-03"
+          data-votes="123349"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/panchayat-2020.html"
+            data-movie-title="Panchayat"
+            data-imdb-id="tt12004706"
+            data-movie-status="now_playing"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/88SrKf1qnkhiCUp4HYkETyWPuoy.jpg" alt="Panchayat poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-now_playing">Now Streaming</span>
+                <span class="rating-pill rating-high" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 9.0</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Panchayat</h3>
+              <p class="movie-meta">
+                <span>2026</span>
+                <span>·</span>
+                <span>Series</span>
+                <span class="season-chip">Season 5</span>
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/prime-video.png" alt="Prime Video" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Scam 1992: The Harshad Mehta Story"
+          data-search="scam 1992: the harshad mehta story scam 1992: the harshad mehta story sonyliv series hindi hi hansal mehta biography crime drama pratik gandhi shreya dhanwanthary hemant kher chirag vohra sharib hashmi"
+          data-status="popular"
+          data-ott="SonyLIV"
+          data-langs="HI"
+          data-type="Series"
+          data-genres="Biography|Crime|Drama"
+          data-rating="9.2"
+          data-date="2020-10-09"
+          data-votes="175440"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/scam-1992-2020.html"
+            data-movie-title="Scam 1992: The Harshad Mehta Story"
+            data-imdb-id="tt12392504"
+            data-movie-status="popular"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/cBVPwBSVNSVtQocQfyHPFqoIohj.jpg" alt="Scam 1992: The Harshad Mehta Story poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-popular">Popular</span>
+                <span class="rating-pill rating-high" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 9.2</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Scam 1992: The Harshad Mehta Story</h3>
+              <p class="movie-meta">
+                <span>2020</span>
+                <span>·</span>
+                <span>Series</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/sonyliv.png" alt="SonyLIV" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="12th Fail"
+          data-search="12th fail 12th fail jiohotstar movie hindi hi vidhu vinod chopra biography drama vikrant massey medha shankr anant v. joshi anshumaan pushkar"
+          data-status="popular"
+          data-ott="JioHotstar"
+          data-langs="HI"
+          data-type="Movie"
+          data-genres="Biography|Drama"
+          data-rating="8.7"
+          data-date="2023-12-29"
+          data-votes="178291"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/12th-fail-2023.html"
+            data-movie-title="12th Fail"
+            data-imdb-id="tt23849204"
+            data-movie-status="popular"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/eebUPRI4Z5e1Z7Hev4JZAwMIFkX.jpg" alt="12th Fail poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-popular">Popular</span>
+                <span class="rating-pill rating-high" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 8.7</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">12th Fail</h3>
+              <p class="movie-meta">
+                <span>2023</span>
+                <span>·</span>
+                <span>Movie</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/jiohotstar.png" alt="JioHotstar" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Maharaja"
+          data-search="maharaja maharaja netflix movie tamil hindi telugu malayalam kannada ta hi te ml kn nithilan swaminathan action crime thriller vijay sethupathi"
+          data-status="popular"
+          data-ott="Netflix"
+          data-langs="TA|HI|TE|ML|KN"
+          data-type="Movie"
+          data-genres="Action|Crime|Thriller"
+          data-rating="8.3"
+          data-date="2024-07-12"
+          data-votes="86179"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/maharaja-2024.html"
+            data-movie-title="Maharaja"
+            data-imdb-id="tt26548265"
+            data-movie-status="popular"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/s0m4TM1XRAftQStgKpw024RvkJo.jpg" alt="Maharaja poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-popular">Popular</span>
+                <span class="rating-pill rating-high" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 8.3</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Maharaja</h3>
+              <p class="movie-meta">
+                <span>2024</span>
+                <span>·</span>
+                <span>Movie</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/netflix.png" alt="Netflix" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Laapataa Ladies"
+          data-search="laapataa ladies laapataa ladies netflix movie hindi hi kiran rao comedy drama nitanshi goel pratibha ranta sparsh shrivastava ravi kishan chhaya kadam"
+          data-status="popular"
+          data-ott="Netflix"
+          data-langs="HI"
+          data-type="Movie"
+          data-genres="Comedy|Drama"
+          data-rating="8.3"
+          data-date="2024-04-26"
+          data-votes="62455"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/laapataa-ladies-2024.html"
+            data-movie-title="Laapataa Ladies"
+            data-imdb-id="tt21626284"
+            data-movie-status="popular"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/yXt07MYeiyQRzS69PMHy0BPjCGP.jpg" alt="Laapataa Ladies poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-popular">Popular</span>
+                <span class="rating-pill rating-high" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 8.3</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Laapataa Ladies</h3>
+              <p class="movie-meta">
+                <span>2024</span>
+                <span>·</span>
+                <span>Movie</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/netflix.png" alt="Netflix" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Sirf Ek Bandaa Kaafi Hai"
+          data-search="sirf ek bandaa kaafi hai sirf ek bandaa kaafi hai zee5 movie hindi hi apoorv singh karki drama courtroom manoj bajpayee adrija sinha surya mohan kulshrestha vipin sharma"
+          data-status="popular"
+          data-ott="ZEE5"
+          data-langs="HI"
+          data-type="Movie"
+          data-genres="Drama|Courtroom"
+          data-rating="8.0"
+          data-date="2023-05-23"
+          data-votes="31446"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/sirf-ek-bandaa-kaafi-hai-2023.html"
+            data-movie-title="Sirf Ek Bandaa Kaafi Hai"
+            data-imdb-id="tt24485052"
+            data-movie-status="popular"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/i8wMjVoQOyo9XUOrQk60WCcklCj.jpg" alt="Sirf Ek Bandaa Kaafi Hai poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-popular">Popular</span>
+                <span class="rating-pill rating-high" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 8.0</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Sirf Ek Bandaa Kaafi Hai</h3>
+              <p class="movie-meta">
+                <span>2023</span>
+                <span>·</span>
+                <span>Movie</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/zee5.png" alt="ZEE5" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Dune: Part Two"
+          data-search="dune: part two dune: part two jiohotstar movie english hindi en hi  sci-fi adventure action"
+          data-status="popular"
+          data-ott="JioHotstar"
+          data-langs="EN|HI"
+          data-type="Movie"
+          data-genres="Sci-Fi|Adventure|Action"
+          data-rating="8.4"
+          data-date="2024-08-01"
+          data-votes="797737"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/dune-part-two-2024.html"
+            data-movie-title="Dune: Part Two"
+            data-imdb-id="tt15239678"
+            data-movie-status="popular"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/6izwz7rsy95ARzTR3poZ8H6c5pp.jpg" alt="Dune: Part Two poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-popular">Popular</span>
+                <span class="rating-pill rating-high" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 8.4</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Dune: Part Two</h3>
+              <p class="movie-meta">
+                <span>2024</span>
+                <span>·</span>
+                <span>Movie</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/jiohotstar.png" alt="JioHotstar" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Kalki 2898 AD"
+          data-search="kalki 2898 ad kalki 2898 ad prime video movie telugu tamil malayalam kannada te ta ml kn nag ashwin sci-fi action adventure drama prabhas amitabh bachchan deepika padukone kamal haasan"
+          data-status="popular"
+          data-ott="Prime Video"
+          data-langs="TE|TA|ML|KN"
+          data-type="Movie"
+          data-genres="Sci-Fi|Action|Adventure|Drama"
+          data-rating="7.0"
+          data-date="2024-08-22"
+          data-votes="77922"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/kalki-2898-ad-2024.html"
+            data-movie-title="Kalki 2898 AD"
+            data-imdb-id="tt12735488"
+            data-movie-status="popular"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/rstcAnBeCkxNQjNp3YXrF6IP1tW.jpg" alt="Kalki 2898 AD poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-popular">Popular</span>
+                <span class="rating-pill rating-mid" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 7.0</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Kalki 2898 AD</h3>
+              <p class="movie-meta">
+                <span>2024</span>
+                <span>·</span>
+                <span>Movie</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/prime-video.png" alt="Prime Video" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Haiwaan"
+          data-search="haiwaan haiwaan sonyliv movie hindi tamil telugu malayalam bengali marathi hi ta te ml bn mr priyadarshan crime thriller action saif ali khan akshay kumar boman irani shriya pilgaonkar saiyami kher"
+          data-status="now_playing"
+          data-ott="SonyLIV"
+          data-langs="HI|TA|TE|ML|BN|MR"
+          data-type="Movie"
+          data-genres="Crime|Thriller|Action"
+          data-rating="4.2"
+          data-date="2026-12-25"
+          data-votes="923"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/haiwaan-2026.html"
+            data-movie-title="Haiwaan"
+            data-imdb-id="tt32378175"
+            data-movie-status="now_playing"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/sPlCu6R8DHEld8dtOQXFOobnmTK.jpg" alt="Haiwaan poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-now_playing">Now Streaming</span>
+                <span class="rating-pill rating-low" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 4.2</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Haiwaan</h3>
+              <p class="movie-meta">
+                <span>2026</span>
+                <span>·</span>
+                <span>Movie</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/sonyliv.png" alt="SonyLIV" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Aaram"
+          data-search="aaram aaram sonyliv movie malayalam hindi ml hi rajeesh parameswaran crime drama thriller saiju kurup siddique anju kurian askar ali"
+          data-status="now_playing"
+          data-ott="SonyLIV"
+          data-langs="ML|HI"
+          data-type="Movie"
+          data-genres="Crime|Drama|Thriller"
+          data-rating="6.3"
+          data-date="2026-12-11"
+          data-votes="625"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/aaram-2026.html"
+            data-movie-title="Aaram"
+            data-imdb-id="tt39460608"
+            data-movie-status="now_playing"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/iH2huh620QFUEfOr1UYE4IMkLCR.jpg" alt="Aaram poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-now_playing">Now Streaming</span>
+                <span class="rating-pill rating-mid" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 6.3</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Aaram</h3>
+              <p class="movie-meta">
+                <span>2026</span>
+                <span>·</span>
+                <span>Movie</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/sonyliv.png" alt="SonyLIV" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="DeSu7"
+          data-search="desu7 desu7 sonyliv movie bengali bn dev adhikari action romance drama dev subhashree ganguly anirban bhattacharya priyanka sarkar"
+          data-status="now_playing"
+          data-ott="SonyLIV"
+          data-langs="BN"
+          data-type="Movie"
+          data-genres="Action|Romance|Drama"
+          data-rating="5.3"
+          data-date="2026-12-04"
+          data-votes="381"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/desu7-2026.html"
+            data-movie-title="DeSu7"
+            data-imdb-id="tt39444922"
+            data-movie-status="now_playing"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/w9yI1qXn3yPzQeAr72Y6QZeHZ5z.jpg" alt="DeSu7 poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-now_playing">Now Streaming</span>
+                <span class="rating-pill rating-low" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 5.3</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">DeSu7</h3>
+              <p class="movie-meta">
+                <span>2026</span>
+                <span>·</span>
+                <span>Movie</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/sonyliv.png" alt="SonyLIV" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Summer Holidays"
+          data-search="summer holidays summer holidays sonyliv movie telugu hindi kannada malayalam tamil te hi kn ml ta srikar nayan g. drama family rohan roy arun dev kushi soni jayasudha"
+          data-status="now_playing"
+          data-ott="SonyLIV"
+          data-langs="TE|HI|KN|ML|TA"
+          data-type="Movie"
+          data-genres="Drama|Family"
+          data-rating="8.4"
+          data-date="2026-12-04"
+          data-votes="1333"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/summer-holidays-2026.html"
+            data-movie-title="Summer Holidays"
+            data-imdb-id="tt43089752"
+            data-movie-status="now_playing"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/hUeIDfVjwiTKUOVHE95IoTd04bh.jpg" alt="Summer Holidays poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-now_playing">Now Streaming</span>
+                <span class="rating-pill rating-high" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 8.4</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Summer Holidays</h3>
+              <p class="movie-meta">
+                <span>2026</span>
+                <span>·</span>
+                <span>Movie</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/sonyliv.png" alt="SonyLIV" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Hanuman Ansh"
+          data-search="hanuman ansh hanuman ansh sonyliv movie hindi hi  biography drama shobhinaw satyaa anil rastogi gulshan pandey"
+          data-status="now_playing"
+          data-ott="SonyLIV"
+          data-langs="HI"
+          data-type="Movie"
+          data-genres="Biography|Drama"
+          data-rating="8.0"
+          data-date="2026-11-27"
+          data-votes="16233"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/hanuman-ansh-2026.html"
+            data-movie-title="Hanuman Ansh"
+            data-imdb-id="tt39390582"
+            data-movie-status="now_playing"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/as2Y3zGUa2IUS3uAx2sh6Ano3es.jpg" alt="Hanuman Ansh poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-now_playing">Now Streaming</span>
+                <span class="rating-pill rating-high" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 8.0</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Hanuman Ansh</h3>
+              <p class="movie-meta">
+                <span>2026</span>
+                <span>·</span>
+                <span>Movie</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/sonyliv.png" alt="SonyLIV" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Parivarik ManuRanjan"
+          data-search="parivarik manuranjan parivarik manuranjan sonyliv movie hindi hi varun v. sharma comedy drama pankaj tripathi aditi rao hydari brijendra kala sunita rajwar"
+          data-status="now_playing"
+          data-ott="SonyLIV"
+          data-langs="HI"
+          data-type="Movie"
+          data-genres="Comedy|Drama"
+          data-rating="6.6"
+          data-date="2026-11-13"
+          data-votes="1700"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/parivarik-manuranjan-2026.html"
+            data-movie-title="Parivarik ManuRanjan"
+            data-imdb-id="tt37200939"
+            data-movie-status="now_playing"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/2gKGkD0pN2Ss9LrHA6tv5hEjHOs.jpg" alt="Parivarik ManuRanjan poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-now_playing">Now Streaming</span>
+                <span class="rating-pill rating-mid" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 6.6</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Parivarik ManuRanjan</h3>
+              <p class="movie-meta">
+                <span>2026</span>
+                <span>·</span>
+                <span>Movie</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/sonyliv.png" alt="SonyLIV" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Meesaya Murukku 2"
+          data-search="meesaya murukku 2 meesaya murukku 2 sonyliv movie tamil hindi telugu ta hi te  comedy drama music hiphop tamizha adhi ketika sharma chaithra j achar yogi babu"
+          data-status="popular"
+          data-ott="SonyLIV"
+          data-langs="TA|HI|TE"
+          data-type="Movie"
+          data-genres="Comedy|Drama|Music"
+          data-rating="5.8"
+          data-date="2026-11-06"
+          data-votes="1427"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/meesaya-murukku-2-2026.html"
+            data-movie-title="Meesaya Murukku 2"
+            data-imdb-id="tt38097205"
+            data-movie-status="popular"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/r86ozGJdc85H0rWLnqhEBOqajsq.jpg" alt="Meesaya Murukku 2 poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-popular">Popular</span>
+                <span class="rating-pill rating-low" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 5.8</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Meesaya Murukku 2</h3>
+              <p class="movie-meta">
+                <span>2026</span>
+                <span>·</span>
+                <span>Movie</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/sonyliv.png" alt="SonyLIV" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Lo Chudail Chali Sasural"
+          data-search="lo chudail chali sasural lo chudail chali sasural sonyliv series hindi hi  comedy"
+          data-status="now_playing"
+          data-ott="SonyLIV"
+          data-langs="HI"
+          data-type="Series"
+          data-genres="Comedy"
+          data-rating="9.2"
+          data-date="2026-11-18"
+          data-votes="46"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/lo-chudail-chali-sasural-2026.html"
+            data-movie-title="Lo Chudail Chali Sasural"
+            data-imdb-id="tt43636966"
+            data-movie-status="now_playing"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/c89F8oJuDF5YZLuAHhTAS2C39qh.jpg" alt="Lo Chudail Chali Sasural poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-now_playing">Now Streaming</span>
+                <span class="rating-pill rating-high" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 9.2</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Lo Chudail Chali Sasural</h3>
+              <p class="movie-meta">
+                <span>2026</span>
+                <span>·</span>
+                <span>Series</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/sonyliv.png" alt="SonyLIV" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Kuttram Purindhavan: The Guilty One"
+          data-search="kuttram purindhavan: the guilty one kuttram purindhavan sonyliv series tamil hindi telugu malayalam ta hi te ml  crime thriller"
+          data-status="popular"
+          data-ott="SonyLIV"
+          data-langs="TA|HI|TE|ML"
+          data-type="Series"
+          data-genres="Crime|Thriller"
+          data-rating="7.7"
+          data-date="2025-12-05"
+          data-votes="1727"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/kuttram-purindhavan-the-guilty-one-2025.html"
+            data-movie-title="Kuttram Purindhavan: The Guilty One"
+            data-imdb-id="tt38568136"
+            data-movie-status="popular"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/innSYNL2dv1TNTKb0bcKYnqdqcK.jpg" alt="Kuttram Purindhavan: The Guilty One poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-popular">Popular</span>
+                <span class="rating-pill rating-high" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 7.7</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Kuttram Purindhavan: The Guilty One</h3>
+              <p class="movie-meta">
+                <span>2025</span>
+                <span>·</span>
+                <span>Series</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/sonyliv.png" alt="SonyLIV" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+
+        <article
+          class="movie-card"
+          data-title="Real Kashmir Football Club"
+          data-search="real kashmir football club real kashmir football club sonyliv series hindi hi  drama sport"
+          data-status="popular"
+          data-ott="SonyLIV"
+          data-langs="HI"
+          data-type="Series"
+          data-genres="Drama|Sport"
+          data-rating="8.2"
+          data-date="2025-12-09"
+          data-votes="467"
+        >
+          <a
+            class="movie-card-link"
+            href="./movies/real-kashmir-football-club-2025.html"
+            data-movie-title="Real Kashmir Football Club"
+            data-imdb-id="tt38236377"
+            data-movie-status="popular"
+          >
+            <div class="poster-wrap">
+              <img class="poster-img " src="https://image.tmdb.org/t/p/w500/zsoQmFWqLuCzpNvyeIrggUsoc9I.jpg" alt="Real Kashmir Football Club poster" loading="lazy" decoding="async" />
+              <div class="poster-top-row">
+                <span class="status-badge status-popular">Popular</span>
+                <span class="rating-pill rating-high" title="IMDb rating"><span class="star" aria-hidden="true">★</span> 8.2</span>
+              </div>
+            </div>
+            <div class="movie-card-body">
+              <h3 class="movie-title">Real Kashmir Football Club</h3>
+              <p class="movie-meta">
+                <span>2025</span>
+                <span>·</span>
+                <span>Series</span>
+                
+              </p>
+              <div class="card-bottom-row">
+                <span class="ott-streaming"><span class="ott-streaming-label">Streaming on</span><img class="ott-logo-img" src="./assets/ott/sonyliv.png" alt="SonyLIV" loading="lazy" decoding="async" /></span>
+              </div>
+            </div>
+          </a>
+        </article>
+      
+    </section>
+    <p class="empty-state" id="empty-state" hidden>No movies or series match your current filters.</p>
+  
+  </main>
+  
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-note"><strong>OTTScore</strong> · Last updated 27 Dec 2026 · This website uses the <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a> API but is not endorsed or certified by TMDB.</p>
+      </div>
+    </footer>
+  
+  <script type="module" src="./assets/analytics.js"></script>
+  <script type="module" src="./assets/app.js"></script>
+</body>
+</html>

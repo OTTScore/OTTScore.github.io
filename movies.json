@@ -1,7 +1,7 @@
 {
   "isSample": false,
   "region": "IN",
-  "generatedAt": "2026-12-27T11:25:30.092Z",
+  "generatedAt": "2026-12-27T13:07:05.633Z",
   "movies": [
     {
       "id": 900202601,
@@ -1213,6 +1213,444 @@
       "backdropUrl": "https://image.tmdb.org/t/p/w1280/seAIZLEq2Il2psjMUREDbSdRmbu.jpg",
       "trailerUrl": null,
       "accentHue": 46
+    },
+    {
+      "id": 900202620,
+      "slug": "haiwaan-2026",
+      "imdbId": "tt32378175",
+      "title": "Haiwaan",
+      "originalTitle": "Haiwaan",
+      "tagline": "",
+      "overview": "Set in Mumbai, visually impaired maintenance manager Shyam Rane (Saif Ali Khan) relies on his extraordinarily sharp hearing and touch. When a retired Chief Justice (Boman Irani) is murdered by the ruthless Parshuram (Akshay Kumar), Shyam senses the killer's presence without seeing him—pulling him into a deadly cat-and-mouse fight to protect a young girl's life.",
+      "releaseDate": "2026-12-25",
+      "status": "now_playing",
+      "type": "Movie",
+      "ott": "SonyLIV",
+      "runtime": 86,
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Action"
+      ],
+      "imdbRating": "4.2",
+      "imdbVotes": "923",
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": "Priyadarshan",
+      "cast": [
+        "Saif Ali Khan",
+        "Akshay Kumar",
+        "Boman Irani",
+        "Shriya Pilgaonkar",
+        "Saiyami Kher"
+      ],
+      "language": "Hindi",
+      "langCode": "HI",
+      "languages": [
+        "Hindi",
+        "Tamil",
+        "Telugu",
+        "Malayalam",
+        "Bengali",
+        "Marathi"
+      ],
+      "langCodes": [
+        "HI",
+        "TA",
+        "TE",
+        "ML",
+        "BN",
+        "MR"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/sPlCu6R8DHEld8dtOQXFOobnmTK.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/zZgRsklJ46oGcHOwPnhtuiQ3NHH.jpg",
+      "trailerUrl": null,
+      "accentHue": 2
+    },
+    {
+      "id": 900202621,
+      "slug": "aaram-2026",
+      "imdbId": "tt39460608",
+      "title": "Aaram",
+      "originalTitle": "Aaram",
+      "tagline": "",
+      "overview": "In a moody coastal town, honest police officer Circle Inspector Anto Eapen (Saiju Kurup) is drawn into a string of unsettling, seemingly unrelated investigations. As institutional pressure mounts and dark local secrets surface, Eapen is forced into a tense moral battle where uncovering the truth comes at a heavy personal cost.",
+      "releaseDate": "2026-12-11",
+      "status": "now_playing",
+      "type": "Movie",
+      "ott": "SonyLIV",
+      "runtime": null,
+      "genres": [
+        "Crime",
+        "Drama",
+        "Thriller"
+      ],
+      "imdbRating": "6.3",
+      "imdbVotes": "625",
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": "Rajeesh Parameswaran",
+      "cast": [
+        "Saiju Kurup",
+        "Siddique",
+        "Anju Kurian",
+        "Askar Ali"
+      ],
+      "language": "Malayalam",
+      "langCode": "ML",
+      "languages": [
+        "Malayalam",
+        "Hindi"
+      ],
+      "langCodes": [
+        "ML",
+        "HI"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/iH2huh620QFUEfOr1UYE4IMkLCR.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/7hyI0nRJWAEhNeE0a314q4LRzo3.jpg",
+      "trailerUrl": null,
+      "accentHue": 205
+    },
+    {
+      "id": 900202622,
+      "slug": "desu7-2026",
+      "imdbId": "tt39444922",
+      "title": "DeSu7",
+      "originalTitle": "DeSu7",
+      "tagline": "",
+      "overview": "Marking Dev's 50th feature film, DeSu7 is a high-stakes Bengali action-romance starring Dev and Subhashree Ganguly alongside Anirban Bhattacharya. Set against a backdrop of crime, politics, and cross-border threats, two separated souls are pulled back together amidst dangerous odds.",
+      "releaseDate": "2026-12-04",
+      "status": "now_playing",
+      "type": "Movie",
+      "ott": "SonyLIV",
+      "runtime": null,
+      "genres": [
+        "Action",
+        "Romance",
+        "Drama"
+      ],
+      "imdbRating": "5.3",
+      "imdbVotes": "381",
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": "Dev Adhikari",
+      "cast": [
+        "Dev",
+        "Subhashree Ganguly",
+        "Anirban Bhattacharya",
+        "Priyanka Sarkar"
+      ],
+      "language": "Bengali",
+      "langCode": "BN",
+      "languages": [
+        "Bengali"
+      ],
+      "langCodes": [
+        "BN"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/w9yI1qXn3yPzQeAr72Y6QZeHZ5z.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/a4tkxaHY3XRmQviZlgy5Nzz2yXq.jpg",
+      "trailerUrl": null,
+      "accentHue": 338
+    },
+    {
+      "id": 900202623,
+      "slug": "summer-holidays-2026",
+      "imdbId": "tt43089752",
+      "title": "Summer Holidays",
+      "originalTitle": "Summer Holidays",
+      "tagline": "",
+      "overview": "Set in the early 2000s, city boy Ravuri Venkatesh (Rohan Roy) leaves Hyderabad to spend his summer break at his grandparents' home in a Godavari village. There, he befriends Kasi (Arun Dev), a local boy tending mango orchards to buy his mother a sari, sparking an unforgettable childhood friendship.",
+      "releaseDate": "2026-12-04",
+      "status": "now_playing",
+      "type": "Movie",
+      "ott": "SonyLIV",
+      "runtime": null,
+      "genres": [
+        "Drama",
+        "Family"
+      ],
+      "imdbRating": "8.4",
+      "imdbVotes": "1,333",
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": "Srikar Nayan G.",
+      "cast": [
+        "Rohan Roy",
+        "Arun Dev",
+        "Kushi Soni",
+        "Jayasudha"
+      ],
+      "language": "Telugu",
+      "langCode": "TE",
+      "languages": [
+        "Telugu",
+        "Hindi",
+        "Kannada",
+        "Malayalam",
+        "Tamil"
+      ],
+      "langCodes": [
+        "TE",
+        "HI",
+        "KN",
+        "ML",
+        "TA"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/hUeIDfVjwiTKUOVHE95IoTd04bh.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/sQAoKRO5v5HppUopvGq8Z52TFC4.jpg",
+      "trailerUrl": null,
+      "accentHue": 88
+    },
+    {
+      "id": 900202624,
+      "slug": "hanuman-ansh-2026",
+      "imdbId": "tt39390582",
+      "title": "Hanuman Ansh",
+      "originalTitle": "Hanuman Ansh",
+      "tagline": "",
+      "overview": "This biographical devotional drama traces the early life of young Lakshminarayan in pre-independence India. After losing his mother, he sets out on a spiritual journey across Northern India—a path of service and devotion that shapes him into the revered saint Neem Karoli Baba.",
+      "releaseDate": "2026-11-27",
+      "status": "now_playing",
+      "type": "Movie",
+      "ott": "SonyLIV",
+      "runtime": null,
+      "genres": [
+        "Biography",
+        "Drama"
+      ],
+      "imdbRating": "8.0",
+      "imdbVotes": "16,233",
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": "",
+      "cast": [
+        "Shobhinaw Satyaa",
+        "Anil Rastogi",
+        "Gulshan Pandey"
+      ],
+      "language": "Hindi",
+      "langCode": "HI",
+      "languages": [
+        "Hindi"
+      ],
+      "langCodes": [
+        "HI"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/as2Y3zGUa2IUS3uAx2sh6Ano3es.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/tKYOK8iMxkhJhug3LJ2yvC5QY8M.jpg",
+      "trailerUrl": null,
+      "accentHue": 30
+    },
+    {
+      "id": 900202625,
+      "slug": "parivarik-manuranjan-2026",
+      "imdbId": "tt37200939",
+      "title": "Parivarik ManuRanjan",
+      "originalTitle": "Parivarik ManuRanjan",
+      "tagline": "",
+      "overview": "In Lucknow, 40-year-old bachelor Ranjan Dubey (Pankaj Tripathi) lives alone in his ancestral mansion, constantly dodging pressure from relatives and neighbors to get married. When an ad goes out for a house manager, a charming and mysterious young woman named Helen (Aditi Rao Hydari) arrives—turning his quiet household and neighborhood gossip upside down.",
+      "releaseDate": "2026-11-13",
+      "status": "now_playing",
+      "type": "Movie",
+      "ott": "SonyLIV",
+      "runtime": null,
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "imdbRating": "6.6",
+      "imdbVotes": "1,700",
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": "Varun V. Sharma",
+      "cast": [
+        "Pankaj Tripathi",
+        "Aditi Rao Hydari",
+        "Brijendra Kala",
+        "Sunita Rajwar"
+      ],
+      "language": "Hindi",
+      "langCode": "HI",
+      "languages": [
+        "Hindi"
+      ],
+      "langCodes": [
+        "HI"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/2gKGkD0pN2Ss9LrHA6tv5hEjHOs.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/9j9DtcTGSSZJVrimys2emN5kVh3.jpg",
+      "trailerUrl": null,
+      "accentHue": 162
+    },
+    {
+      "id": 900202626,
+      "slug": "meesaya-murukku-2-2026",
+      "imdbId": "tt38097205",
+      "title": "Meesaya Murukku 2",
+      "originalTitle": "Meesaya Murukku 2",
+      "tagline": "",
+      "overview": "Spanning multiple generations of a traditional Gaana music family in Royapuram, North Chennai, this musical comedy-drama follows spirited singer Jeeva (Hiphop Tamizha Adhi). Facing social barriers, industry gatekeeping, and generational clashes, he fights to carry street-rooted Gaana music to a global stage.",
+      "releaseDate": "2026-11-06",
+      "status": "now_playing",
+      "type": "Movie",
+      "ott": "SonyLIV",
+      "runtime": null,
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Music"
+      ],
+      "imdbRating": "5.8",
+      "imdbVotes": "1,427",
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": "",
+      "cast": [
+        "Hiphop Tamizha Adhi",
+        "Ketika Sharma",
+        "Chaithra J Achar",
+        "Yogi Babu"
+      ],
+      "language": "Tamil",
+      "langCode": "TA",
+      "languages": [
+        "Tamil",
+        "Hindi",
+        "Telugu"
+      ],
+      "langCodes": [
+        "TA",
+        "HI",
+        "TE"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/r86ozGJdc85H0rWLnqhEBOqajsq.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/8iG6naruSFn4CuSWB01F0JuImCc.jpg",
+      "trailerUrl": null,
+      "accentHue": 256
+    },
+    {
+      "id": 900202627,
+      "slug": "lo-chudail-chali-sasural-2026",
+      "imdbId": "tt43636966",
+      "title": "Lo Chudail Chali Sasural",
+      "originalTitle": "Lo Chudail Chali Sasural",
+      "tagline": "",
+      "overview": "A lighthearted Hindi comedy web series blending supernatural chaos with big-fat Indian family wedding drama. As an unexpected spirit enters the household, newlyweds and in-laws scramble through hilarious misunderstandings.",
+      "releaseDate": "2026-11-18",
+      "status": "now_playing",
+      "type": "Series",
+      "ott": "SonyLIV",
+      "runtime": null,
+      "genres": [
+        "Comedy"
+      ],
+      "imdbRating": "9.2",
+      "imdbVotes": "46",
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": "",
+      "cast": [],
+      "language": "Hindi",
+      "langCode": "HI",
+      "languages": [
+        "Hindi"
+      ],
+      "langCodes": [
+        "HI"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/c89F8oJuDF5YZLuAHhTAS2C39qh.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/9B2QvCNWXTlqxKxCUll0QkaTQwF.jpg",
+      "trailerUrl": null,
+      "accentHue": 298
+    },
+    {
+      "id": 900202628,
+      "slug": "kuttram-purindhavan-the-guilty-one-2025",
+      "imdbId": "tt38568136",
+      "title": "Kuttram Purindhavan: The Guilty One",
+      "originalTitle": "Kuttram Purindhavan",
+      "tagline": "",
+      "overview": "A tense Tamil crime procedural thriller on SonyLIV following investigators piecing together a complex web of guilt, alibis, and buried motives.",
+      "releaseDate": "2025-12-05",
+      "status": "popular",
+      "type": "Series",
+      "ott": "SonyLIV",
+      "runtime": null,
+      "genres": [
+        "Crime",
+        "Thriller"
+      ],
+      "imdbRating": "7.7",
+      "imdbVotes": "1,727",
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": "",
+      "cast": [],
+      "language": "Tamil",
+      "langCode": "TA",
+      "languages": [
+        "Tamil",
+        "Hindi",
+        "Telugu",
+        "Malayalam"
+      ],
+      "langCodes": [
+        "TA",
+        "HI",
+        "TE",
+        "ML"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/innSYNL2dv1TNTKb0bcKYnqdqcK.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/wyFde5LleXElpLLriTmztEGADgj.jpg",
+      "trailerUrl": null,
+      "accentHue": 10
+    },
+    {
+      "id": 900202629,
+      "slug": "real-kashmir-football-club-2025",
+      "imdbId": "tt38236377",
+      "title": "Real Kashmir Football Club",
+      "originalTitle": "Real Kashmir Football Club",
+      "tagline": "",
+      "overview": "Inspired by the underdog rise of Real Kashmir FC, this sports-drama series follows players and founders pushing past regional adversity to compete on India's national football stage.",
+      "releaseDate": "2025-12-09",
+      "status": "popular",
+      "type": "Series",
+      "ott": "SonyLIV",
+      "runtime": null,
+      "genres": [
+        "Drama",
+        "Sport"
+      ],
+      "imdbRating": "8.2",
+      "imdbVotes": "467",
+      "rottenTomatoes": null,
+      "metascore": null,
+      "rated": null,
+      "director": "",
+      "cast": [],
+      "language": "Hindi",
+      "langCode": "HI",
+      "languages": [
+        "Hindi"
+      ],
+      "langCodes": [
+        "HI"
+      ],
+      "posterUrl": "https://image.tmdb.org/t/p/w500/zsoQmFWqLuCzpNvyeIrggUsoc9I.jpg",
+      "backdropUrl": "https://image.tmdb.org/t/p/w1280/rgD0xgCSi1FXdl1GpUMmIdb2U7y.jpg",
+      "trailerUrl": null,
+      "accentHue": 142
     }
   ]
 }

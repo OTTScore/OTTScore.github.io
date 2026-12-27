@@ -15,6 +15,7 @@ const filterSelects = document.getElementById("filter-selects");
 
 if (grid) {
   const STORAGE_KEY = "ottscore_filters_v1";
+  const SCROLL_KEY = "ottscore_scroll_y";
   const cards = Array.from(grid.querySelectorAll(".movie-card"));
   let searchTimer = null;
   let lastScrollY = window.scrollY;
@@ -209,11 +210,29 @@ if (grid) {
     { passive: true }
   );
 
+  function restoreScrollPosition() {
+    try {
+      const raw = sessionStorage.getItem(SCROLL_KEY);
+      if (raw === null) return;
+      sessionStorage.removeItem(SCROLL_KEY);
+      const targetY = Number.parseInt(raw, 10);
+      if (!Number.isFinite(targetY) || targetY <= 0) return;
+      if (targetY > 80) closeMobileFilters();
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: targetY, behavior: "instant" });
+      });
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
   window.addEventListener("pageshow", () => {
     restoreFilters();
     applyFiltersAndSort();
+    restoreScrollPosition();
   });
 
   restoreFilters();
   applyFiltersAndSort();
+  restoreScrollPosition();
 }
