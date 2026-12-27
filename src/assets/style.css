@@ -520,6 +520,19 @@ code {
   line-height: 1.1;
 }
 
+.season-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.48rem;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fcd34d;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
 .card-bottom-row {
   margin-top: auto;
   padding-top: 0.25rem;

@@ -53,6 +53,12 @@ export function trackEvent(eventName, params = {}) {
 
 // Auto-bind promo & movie card click tracking on every page
 document.addEventListener("click", (event) => {
+  const watchLink = event.target.closest("a.ott-watch-link");
+  if (watchLink && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+    // Same-tab navigation on mobile improves native OTT app handoff
+    watchLink.removeAttribute("target");
+  }
+
   const promoEl = event.target.closest("[data-promo-placement]");
   if (promoEl) {
     trackEvent("app_promo_click", {

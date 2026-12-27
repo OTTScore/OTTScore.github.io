@@ -621,7 +621,7 @@ function renderOttLogoOnly(movie, prefix = "./") {
     : escapeHtml(ott);
   const watchUrl = getOttWatchUrl(movie);
   if (!watchUrl) return inner;
-  return `<a class="ott-watch-link" href="${escapeHtml(watchUrl)}" rel="noopener noreferrer" title="Watch ${escapeHtml(movie.title)} on ${escapeHtml(ott)}">${inner}<span class="ott-watch-arrow" aria-hidden="true">↗</span></a>`;
+  return `<a class="ott-watch-link" href="${escapeHtml(watchUrl)}" target="_blank" rel="noopener noreferrer" title="Watch ${escapeHtml(movie.title)} on ${escapeHtml(ott)}">${inner}<span class="ott-watch-arrow" aria-hidden="true">↗</span></a>`;
 }
 
 function renderOttBadge(ott, prefix = "./") {
@@ -745,6 +745,9 @@ function renderIndexPage(dataset) {
       const searchBlob = [movie.title, movie.originalTitle, movie.ott, movie.type, ...languagesList, ...langCodes, movie.director, ...(movie.genres || []), ...(movie.cast || [])]
         .join(" ")
         .toLowerCase();
+      const sortDate = movie.latestSeasonDate || movie.releaseDate || "";
+      const displayYear = getYear(movie.latestSeasonDate || movie.releaseDate);
+      const seasonChip = movie.latestSeason ? `<span class="season-chip">${escapeHtml(movie.latestSeason)}</span>` : "";
       return `
         <article
           class="movie-card"
@@ -756,7 +759,7 @@ function renderIndexPage(dataset) {
           data-type="${escapeHtml(typeLabel)}"
           data-genres="${escapeHtml((movie.genres || []).join("|"))}"
           data-rating="${escapeHtml(ratingNum)}"
-          data-date="${escapeHtml(movie.releaseDate || "")}"
+          data-date="${escapeHtml(sortDate)}"
           data-votes="${escapeHtml(String(parseVoteCount(movie.imdbVotes) || 0))}"
         >
           <a
@@ -776,9 +779,10 @@ function renderIndexPage(dataset) {
             <div class="movie-card-body">
               <h3 class="movie-title">${escapeHtml(movie.title)}</h3>
               <p class="movie-meta">
-                <span>${escapeHtml(year || "TBA")}</span>
+                <span>${escapeHtml(displayYear || "TBA")}</span>
                 <span>·</span>
                 <span>${escapeHtml(typeLabel)}</span>
+                ${seasonChip}
               </p>
               <div class="card-bottom-row">
                 ${renderOttBadge(movie.ott, "./")}
@@ -854,8 +858,8 @@ function renderIndexPage(dataset) {
 
         <label class="sr-only" for="sort-select">Sort titles</label>
         <select id="sort-select" class="select-control">
+          <option value="newest" selected>Newest</option>
           <option value="rating">Top Rated</option>
-          <option value="newest">Newest</option>
           <option value="votes">Most Votes</option>
           <option value="title">Title A–Z</option>
         </select>
@@ -1033,8 +1037,8 @@ function renderMoviePage(movie, dataset) {
         <div class="detail-content">
           <div class="detail-badges">
             <span class="status-badge status-${escapeHtml(movie.status)}">${escapeHtml(statusLabel)}</span>
+            ${movie.latestSeason ? `<span class="season-chip">${escapeHtml(movie.latestSeason)}</span>` : ""}
             <span class="meta-chip">${escapeHtml(typeLabel)}</span>
-            ${movie.rated ? `<span class="meta-chip">${escapeHtml(movie.rated)}</span>` : ""}
             ${runtimeLabel ? `<span class="meta-chip">${escapeHtml(runtimeLabel)}</span>` : ""}
           </div>
 
@@ -1051,8 +1055,9 @@ function renderMoviePage(movie, dataset) {
           <p class="detail-overview">${escapeHtml(movie.overview)}</p>
 
           <dl class="detail-facts">
+            ${movie.latestSeason && movie.latestSeasonDate ? `<div><dt>Latest Season</dt><dd>${escapeHtml(movie.latestSeason)} (${escapeHtml(formatDate(movie.latestSeasonDate))})</dd></div>` : ""}
             <div>
-              <dt>OTT Release Date</dt>
+              <dt>${movie.latestSeason ? "First Aired" : "OTT Release Date"}</dt>
               <dd>${escapeHtml(formatDate(movie.releaseDate))}</dd>
             </div>
             ${movie.ott ? `<div><dt>Where to Stream</dt><dd>${renderOttLogoOnly(movie, "../")}</dd></div>` : ""}

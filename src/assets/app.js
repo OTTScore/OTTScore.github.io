@@ -30,7 +30,7 @@ if (grid) {
           rating: ratingSelect?.value || "0",
           lang: langSelect?.value || "all",
           type: typeSelect?.value || "all",
-          sort: sortSelect?.value || "rating",
+          sort: sortSelect?.value || "newest",
         })
       );
     } catch {
@@ -104,7 +104,7 @@ if (grid) {
     const minRating = Number(ratingSelect?.value || 0);
     const lang = langSelect?.value || "all";
     const type = typeSelect?.value || "all";
-    const sortBy = sortSelect?.value || "rating";
+    const sortBy = sortSelect?.value || "newest";
 
     const matching = [];
 
@@ -127,8 +127,10 @@ if (grid) {
     }
 
     matching.sort((a, b) => {
-      if (sortBy === "newest") {
-        return (b.dataset.date || "").localeCompare(a.dataset.date || "");
+      if (sortBy === "rating") {
+        const diff = Number(b.dataset.rating || 0) - Number(a.dataset.rating || 0);
+        if (diff !== 0) return diff;
+        return Number(b.dataset.votes || 0) - Number(a.dataset.votes || 0);
       }
       if (sortBy === "votes") {
         return Number(b.dataset.votes || 0) - Number(a.dataset.votes || 0);
@@ -136,9 +138,10 @@ if (grid) {
       if (sortBy === "title") {
         return (a.dataset.title || "").localeCompare(b.dataset.title || "");
       }
-      const diff = Number(b.dataset.rating || 0) - Number(a.dataset.rating || 0);
-      if (diff !== 0) return diff;
-      return Number(b.dataset.votes || 0) - Number(a.dataset.votes || 0);
+      // Default: newest OTT / season release first, tie-break by rating
+      const dateDiff = (b.dataset.date || "").localeCompare(a.dataset.date || "");
+      if (dateDiff !== 0) return dateDiff;
+      return Number(b.dataset.rating || 0) - Number(a.dataset.rating || 0);
     });
 
     for (const card of matching) {
