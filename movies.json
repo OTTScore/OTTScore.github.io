@@ -1,7 +1,7 @@
 {
   "isSample": false,
   "region": "IN",
-  "generatedAt": "2026-12-27T13:07:05.633Z",
+  "generatedAt": "2026-12-27T13:33:40.902Z",
   "movies": [
     {
       "id": 900202601,
@@ -22,7 +22,7 @@
         "Mystery"
       ],
       "imdbRating": "7.4",
-      "imdbVotes": "2,194",
+      "imdbVotes": "1,808",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
@@ -73,8 +73,8 @@
         "Crime",
         "Thriller"
       ],
-      "imdbRating": "7.8",
-      "imdbVotes": "16,996",
+      "imdbRating": "7.9",
+      "imdbVotes": "16,797",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
@@ -126,8 +126,8 @@
         "Crime",
         "Thriller"
       ],
-      "imdbRating": "7.4",
-      "imdbVotes": "6,241",
+      "imdbRating": "7.5",
+      "imdbVotes": "6,090",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
@@ -175,7 +175,7 @@
         "Comedy"
       ],
       "imdbRating": "6.5",
-      "imdbVotes": "4,574",
+      "imdbVotes": "4,329",
       "rottenTomatoes": "50%",
       "metascore": null,
       "rated": null,
@@ -215,7 +215,7 @@
         "Drama"
       ],
       "imdbRating": "7.7",
-      "imdbVotes": "6,177",
+      "imdbVotes": "6,077",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
@@ -257,7 +257,7 @@
         "Thriller"
       ],
       "imdbRating": "6.8",
-      "imdbVotes": "4.1K",
+      "imdbVotes": "4,032",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
@@ -308,7 +308,7 @@
         "Thriller"
       ],
       "imdbRating": "7.7",
-      "imdbVotes": "13,032",
+      "imdbVotes": "12,849",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
@@ -359,7 +359,7 @@
         "Thriller"
       ],
       "imdbRating": "7.5",
-      "imdbVotes": "27,480",
+      "imdbVotes": "25,332",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
@@ -405,8 +405,8 @@
         "Mystery",
         "Thriller"
       ],
-      "imdbRating": "6.8",
-      "imdbVotes": "2,628",
+      "imdbRating": "6.9",
+      "imdbVotes": "2,583",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
@@ -449,7 +449,7 @@
         "Drama"
       ],
       "imdbRating": "6.6",
-      "imdbVotes": "2,580",
+      "imdbVotes": "2,552",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
@@ -490,8 +490,8 @@
         "Talk Show",
         "Entertainment"
       ],
-      "imdbRating": "6.9",
-      "imdbVotes": "106",
+      "imdbRating": "7.1",
+      "imdbVotes": "96",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
@@ -530,7 +530,7 @@
         "Drama"
       ],
       "imdbRating": "4.3",
-      "imdbVotes": "1,210",
+      "imdbVotes": "1,197",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
@@ -572,7 +572,7 @@
         "Talk Show"
       ],
       "imdbRating": "6.5",
-      "imdbVotes": "36,264",
+      "imdbVotes": "36,357",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": "TV-14",
@@ -615,7 +615,7 @@
         "Drama"
       ],
       "imdbRating": "6.1",
-      "imdbVotes": "523",
+      "imdbVotes": "596",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
@@ -658,7 +658,7 @@
         "Thriller"
       ],
       "imdbRating": "5.2",
-      "imdbVotes": "1,220",
+      "imdbVotes": "1,216",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
@@ -702,7 +702,7 @@
         "Thriller"
       ],
       "imdbRating": "6.2",
-      "imdbVotes": "1,481",
+      "imdbVotes": "1,480",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
@@ -740,7 +740,7 @@
         "Thriller"
       ],
       "imdbRating": "5.1",
-      "imdbVotes": "10,346",
+      "imdbVotes": "10,175",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
@@ -823,7 +823,7 @@
         "Drama"
       ],
       "imdbRating": "8.2",
-      "imdbVotes": "35,320",
+      "imdbVotes": "36,072",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
@@ -876,7 +876,7 @@
         "Drama"
       ],
       "imdbRating": "9.0",
-      "imdbVotes": "123,349",
+      "imdbVotes": "123,968",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": "TV-14",
@@ -922,7 +922,7 @@
         "Drama"
       ],
       "imdbRating": "9.2",
-      "imdbVotes": "175,440",
+      "imdbVotes": "176,660",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": "TV-14",
@@ -964,8 +964,8 @@
         "Biography",
         "Drama"
       ],
-      "imdbRating": "8.7",
-      "imdbVotes": "178,291",
+      "imdbRating": "8.6",
+      "imdbVotes": "181,119",
       "rottenTomatoes": "91%",
       "metascore": null,
       "rated": null,
@@ -1009,7 +1009,7 @@
         "Thriller"
       ],
       "imdbRating": "8.3",
-      "imdbVotes": "86,179",
+      "imdbVotes": "88,602",
       "rottenTomatoes": "83%",
       "metascore": null,
       "rated": null,
@@ -1057,7 +1057,7 @@
         "Drama"
       ],
       "imdbRating": "8.3",
-      "imdbVotes": "62,455",
+      "imdbVotes": "63,356",
       "rottenTomatoes": "100%",
       "metascore": null,
       "rated": "TV-14",
@@ -1100,7 +1100,7 @@
         "Courtroom"
       ],
       "imdbRating": "8.0",
-      "imdbVotes": "31,446",
+      "imdbVotes": "31,592",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
@@ -1143,7 +1143,7 @@
         "Action"
       ],
       "imdbRating": "8.4",
-      "imdbVotes": "797,737",
+      "imdbVotes": "834,459",
       "rottenTomatoes": "92%",
       "metascore": "79",
       "rated": "PG-13",
@@ -1184,7 +1184,7 @@
         "Drama"
       ],
       "imdbRating": "7.0",
-      "imdbVotes": "77,922",
+      "imdbVotes": "78,955",
       "rottenTomatoes": "76%",
       "metascore": "65",
       "rated": "Not Rated",
@@ -1233,7 +1233,7 @@
         "Action"
       ],
       "imdbRating": "4.2",
-      "imdbVotes": "923",
+      "imdbVotes": "862",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
@@ -1287,7 +1287,7 @@
         "Thriller"
       ],
       "imdbRating": "6.3",
-      "imdbVotes": "625",
+      "imdbVotes": "601",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
@@ -1331,8 +1331,8 @@
         "Romance",
         "Drama"
       ],
-      "imdbRating": "5.3",
-      "imdbVotes": "381",
+      "imdbRating": "5.2",
+      "imdbVotes": "378",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
@@ -1374,7 +1374,7 @@
         "Family"
       ],
       "imdbRating": "8.4",
-      "imdbVotes": "1,333",
+      "imdbVotes": "1,326",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
@@ -1424,7 +1424,7 @@
         "Drama"
       ],
       "imdbRating": "8.0",
-      "imdbVotes": "16,233",
+      "imdbVotes": "16,137",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
@@ -1465,7 +1465,7 @@
         "Drama"
       ],
       "imdbRating": "6.6",
-      "imdbVotes": "1,700",
+      "imdbVotes": "1,688",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
@@ -1508,7 +1508,7 @@
         "Music"
       ],
       "imdbRating": "5.8",
-      "imdbVotes": "1,427",
+      "imdbVotes": "1,422",
       "rottenTomatoes": null,
       "metascore": null,
       "rated": null,
